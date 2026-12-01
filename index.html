@@ -1,209 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IT Troubleshooting Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>root@it-helper:~# Viktor Hristev</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Russo+One&display=swap">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #1e1e2f, #2a2a40);
-  color: white;
-  margin: 0;
-  padding: 0;
-}
-
-.container {
-  max-width: 900px;
-  margin: 50px auto;
-  padding: 20px;
-}
-
-h1 {
-  text-align: center;
-  margin-bottom: 10px;
-}
-
-p {
-  text-align: center;
-  opacity: 0.8;
-}
-
-.card {
-  background: #2f2f4a;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 20px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-select, button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 8px;
-  border: none;
-  font-size: 16px;
-}
-
-button {
-  background: #4CAF50;
-  color: white;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button:hover {
-  background: #45a049;
-}
-
-.result {
-  margin-top: 20px;
-  white-space: pre-wrap;
-  line-height: 1.6;
-  background: #1c1c2b;
-  padding: 15px;
-  border-radius: 10px;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 30px;
-  opacity: 0.6;
-}
+:root{--bg:#020a04;--surf:#04140a;--text:#b6ffc8;--mute:#4f8f64;--cy:#33ff66;--mg:#ffb000;--yl:#7dffa0;--ok:#33ff66;color-scheme:dark;
+--hf:"JetBrains Mono",ui-monospace,Consolas,monospace;--mf:"JetBrains Mono",ui-monospace,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mf);font-size:15px;line-height:1.6;text-shadow:0 0 6px rgba(51,255,102,.35)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:rgba(2,10,4,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--cy)}
+nav b{color:var(--cy);font-weight:700}nav div{display:flex;gap:18px;align-items:center}nav a{color:var(--text);text-decoration:none;font-size:13px}nav a::before{content:"./";color:var(--mg)}nav a:hover{color:var(--mg)}
+.lang{display:flex;border:1px solid var(--mg)}.lang button{background:none;border:0;color:var(--mg);font:700 12px var(--mf);padding:6px 10px;cursor:pointer}.lang button.on{background:var(--mg);color:#000}
+.hero{min-height:74vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.eyebrow{color:var(--mg);font-size:14px;margin:0 0 12px}.eyebrow::before{content:"root@helper:~$ ";color:var(--cy)}
+h1{font-weight:700;font-size:clamp(34px,7vw,76px);line-height:1.1;margin:0;color:var(--cy);text-shadow:0 0 18px var(--cy)}
+h1::after{content:"█";margin-left:.12em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.sub{color:var(--mute);max-width:620px;font-size:16px;margin:22px 0 30px}
+.btn{background:transparent;color:var(--cy);border:1px solid var(--cy);padding:12px 26px;font:700 14px var(--mf);cursor:pointer;text-decoration:none;display:inline-block;transition:.15s}
+.btn::before{content:"> "}.btn:hover{background:var(--cy);color:#000;text-shadow:none;box-shadow:0 0 22px var(--cy)}
+section{max-width:1040px;margin:0 auto;padding:56px 22px}
+h2{font-size:clamp(22px,3.6vw,34px);margin:0 0 6px;color:var(--cy)}h2::before{content:"$ ";color:var(--mg)}
+.lead{color:var(--mute);margin:0 0 26px}.lead::before{content:"# "}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--cy);background:rgba(4,20,10,.85);color:var(--cy);font:16px var(--mf);outline:none;border-radius:0;caret-color:var(--cy)}
+.search:focus{box-shadow:0 0 16px rgba(51,255,102,.5)}.search::placeholder{color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--mute);background:transparent;color:var(--text);padding:9px 14px;font:13px var(--mf);cursor:pointer}
+.chip.on{border-color:var(--cy);color:#000;background:var(--cy);text-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:rgba(4,20,10,.88);border:1px solid rgba(51,255,102,.4);padding:18px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.card:hover{border-color:var(--cy);background:rgba(51,255,102,.08);box-shadow:0 0 20px rgba(51,255,102,.35)}
+.card .ic{font-size:26px}.card h3{margin:8px 0 4px;font-size:15px;color:var(--cy)}.card h3::before{content:"> ";color:var(--mg)}.card small{color:var(--mute)}
+.empty{color:var(--mute);padding:24px 0}
+#panel{margin-top:22px;background:rgba(2,10,4,.94);border:1px solid var(--cy);box-shadow:0 0 28px rgba(51,255,102,.25);padding:0 26px 26px}
+#panel::before{content:"● ● ●   root@helper:~/fix$";display:block;margin:0 -26px 20px;padding:9px 16px;border-bottom:1px solid var(--cy);color:var(--mg);font-size:13px;background:rgba(51,255,102,.07)}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.ph h3{font-size:24px;margin:0;color:var(--cy)}.tag{color:var(--mg);font-size:13px}
+.bar{height:8px;border:1px solid var(--cy);margin:20px 0}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px);transition:width .4s}
+.step{display:flex;gap:14px;padding:12px 0;border-top:1px dashed rgba(79,143,100,.5);cursor:pointer;opacity:0;animation:in .4s forwards}@keyframes in{to{opacity:1}}
+.step input{width:20px;height:20px;accent-color:var(--cy);flex:none;margin-top:3px}.step.done span{text-decoration:line-through;color:var(--mute)}
+.step code{display:inline-flex;gap:8px;align-items:center;margin-top:6px;background:#000;border:1px solid var(--mg);color:var(--mg);padding:3px 4px 3px 10px;font-size:13px}.step code::before{content:"$";color:var(--cy)}
+.cp{border:0;background:var(--mg);color:#000;font:700 11px var(--mf);padding:3px 9px;cursor:pointer;text-shadow:none}
+.fin{display:none;margin-top:18px;color:var(--cy);font-size:18px;font-weight:700;text-shadow:0 0 10px var(--cy)}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.sys div{background:rgba(4,20,10,.88);border-left:3px solid var(--cy);padding:14px 16px}.sys small{display:block;color:var(--mute);font-size:11px}.sys b{color:var(--mg);word-break:break-word}
+footer{text-align:center;color:var(--mute);padding:36px 20px 60px;font-size:13px}
+@media (prefers-reduced-motion:reduce){h1::after{animation:none}.step{animation:none;opacity:1}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas>
+<nav><b>root@helper:~$</b><div><a href="#issues" id="n1"></a><a href="#sys" id="n2"></a><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div></div></nav>
 
-<div class="container">
-  <h1>🛠 IT Troubleshooting Tool</h1>
-  <p>Select an issue and get instant solutions</p>
+<header class="hero">
+<p class="eyebrow" id="eb"></p>
+<h1 id="h1"></h1>
+<p class="sub" id="sb"></p>
+<a class="btn" href="#issues" id="cta"></a>
+</header>
 
-  <div class="card">
-    <select id="issue">
-      <option value="slow">🐢 Slow PC</option>
-      <option value="internet">🌐 No Internet</option>
-      <option value="printer">🖨 Printer Not Working</option>
-      <option value="vpn">🔐 VPN Not Connecting</option>
-      <option value="outlook">📧 Outlook Not Working</option>
-      <option value="wifi">📡 WiFi Disconnecting</option>
-      <option value="blue">💻 Blue Screen</option>
-      <option value="login">🔑 Cannot Login</option>
-      <option value="usb">🔌 USB Not Recognized</option>
-      <option value="audio">🔊 No Sound</option>
-    </select>
+<section id="issues">
+<h2 id="h2a"></h2><p class="lead" id="ld"></p>
+<div class="tools"><input class="search" id="q" type="search"><div class="chips" id="chips"></div></div>
+<div class="grid" id="grid"></div>
+<div id="panel" hidden></div>
+</section>
 
-    <button onclick="generate()">Generate Solution</button>
+<section id="sys"><h2 id="h2b"></h2><p class="lead" id="ld2"></p><div class="sys" id="sysg"></div></section>
+<footer>Built by viktorhristev.com 🚀</footer>
 
-    <div id="result" class="result"></div>
-  </div>
-
-  <div class="footer">
-    Built by viktorhristev.com 🚀
-  </div>
-</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-function generate() {
-  const issue = document.getElementById("issue").value;
-  let result = "";
+const UI={
+bg:{eb:"IT Сървис Деск",h1:"Какво не работи?",sb:"Избери проблем и следвай стъпките, за да го отстраниш.",cta:"Към проблемите",n1:"Проблеми",n2:"Система",h2a:"Диагностика",ld:"Търси или избери категория.",ph:"Търси: принтер, wifi, парола…",no:"Няма намерени проблеми.",h2b:"Моята система",ld2:"Данни за твоето устройство.",x:"Затвори",fin:"✔ Всички стъпки са изпълнени",all:"Всички",net:"Мрежа",hw:"Хардуер",sw:"Софтуер",acc:"Акаунти",k:["Операционна система","Браузър","Резолюция","Език","Статус","Скорост на връзката"],on:"🟢 Онлайн",off:"🔴 Офлайн",na:"не е налична",min:"мин",ed:"10/11 се познава само в Chrome/Edge. Pro/Home браузърът не вижда – провери с winver"},
+en:{eb:"IT Service Desk",h1:"What’s broken?",sb:"Pick a problem and follow the steps to fix it.",cta:"Browse problems",n1:"Problems",n2:"System",h2a:"Diagnostics",ld:"Search or pick a category.",ph:"Search: printer, wifi, password…",no:"No problems found.",h2b:"My system",ld2:"Details about your device.",x:"Close",fin:"✔ All steps completed",all:"All",net:"Network",hw:"Hardware",sw:"Software",acc:"Accounts",k:["Operating system","Browser","Resolution","Language","Status","Connection speed"],on:"🟢 Online",off:"🔴 Offline",na:"not available",min:"min",ed:"10/11 is detectable only in Chrome/Edge. Pro/Home can’t be seen by a browser – check with winver"}};
+// [id, icon, cat, minutes, [titleBG,titleEN], steps: [bg, en, cmd?]]
+const D=[
+["slow","🐢","sw",5,["Бавен компютър","Slow PC"],[["Отвори Task Manager и виж CPU, RAM и диск","Open Task Manager and check CPU, RAM and disk","Ctrl+Shift+Esc"],["Изключи ненужните програми при стартиране","Disable unnecessary startup programs"],["Изчисти временните файлове","Clean temporary files","cleanmgr"],["Сканирай за зловреден софтуер","Scan for malware"],["Рестартирай компютъра","Restart the computer"]]],
+["internet","🌐","net",3,["Няма интернет","No Internet"],[["Провери кабела и дали Wi‑Fi е включен","Check the cable and that Wi‑Fi is on"],["Рестартирай рутера (изчакай 30 сек.)","Restart the router (wait 30 sec.)"],["Изчисти DNS кеша","Flush the DNS cache","ipconfig /flushdns"],["Обнови IP адреса","Renew the IP address","ipconfig /release && ipconfig /renew"],["Тествай връзката","Test connectivity","ping 8.8.8.8"]]],
+["wifi","📡","net",5,["Wi‑Fi прекъсва","Wi‑Fi Disconnecting"],[["Рестартирай рутера","Restart the router"],["Забрави мрежата и се свържи отново","Forget the network and reconnect"],["Приближи се до рутера, избягвай смущения","Move closer to the router, avoid interference"],["Обнови драйвера на Wi‑Fi картата","Update the Wi‑Fi driver"],["Нулирай мрежовите настройки","Reset network settings","netsh winsock reset"]]],
+["vpn","🔐","net",4,["VPN не се свързва","VPN Not Connecting"],[["Провери дали има интернет","Check your internet connection"],["Провери потребителско име и парола","Verify username and password"],["Рестартирай VPN клиента","Restart the VPN client"],["Опитай с друг VPN сървър","Try a different VPN server"],["Провери защитната стена","Check the firewall settings"]]],
+["dns","🧭","net",4,["Сайтове не се зареждат","Websites Won’t Load"],[["Опитай в друг браузър или режим инкогнито","Try another browser or incognito mode"],["Изчисти DNS кеша","Flush the DNS cache","ipconfig /flushdns"],["Смени DNS на 1.1.1.1 или 8.8.8.8","Switch DNS to 1.1.1.1 or 8.8.8.8"],["Изчисти кеша и бисквитките на браузъра","Clear browser cache and cookies"]]],
+["printer","🖨","hw",5,["Принтерът не работи","Printer Not Working"],[["Провери дали е включен и има хартия","Check it’s powered on and has paper"],["Провери USB или мрежовата връзка","Check the USB or network connection"],["Рестартирай Print Spooler","Restart Print Spooler","net stop spooler && net start spooler"],["Задай го като принтер по подразбиране","Set it as the default printer"],["Преинсталирай драйверите","Reinstall the drivers"]]],
+["usb","🔌","hw",3,["USB не се разпознава","USB Not Recognized"],[["Пробвай друг USB порт","Try a different USB port"],["Тествай на друг компютър","Test on another computer"],["Провери Device Manager за предупреждения","Check Device Manager for warnings","devmgmt.msc"],["Обнови USB драйверите","Update USB drivers"]]],
+["audio","🔊","hw",2,["Няма звук","No Sound"],[["Провери силата на звука","Check the volume level"],["Избери правилното изходно устройство","Select the correct output device"],["Тествай със слушалки","Test with headphones"],["Рестартирай аудио услугата","Restart the audio service","net stop audiosrv && net start audiosrv"]]],
+["bt","🎧","hw",3,["Bluetooth не работи","Bluetooth Issues"],[["Включи и изключи Bluetooth","Toggle Bluetooth off and on"],["Премахни устройството и го сдвои отново","Remove the device and pair it again"],["Зареди устройството","Charge the device"],["Обнови Bluetooth драйвера","Update the Bluetooth driver"]]],
+["monitor","🖥","hw",4,["Втори монитор не се открива","Second Monitor Not Detected"],[["Провери HDMI/DP кабела и входа на монитора","Check the HDMI/DP cable and monitor input"],["Натисни Win+P и избери Extend","Press Win+P and choose Extend","Win+P"],["Натисни Win+Ctrl+Shift+B за рестарт на графичния драйвер","Press Win+Ctrl+Shift+B to restart the graphics driver","Win+Ctrl+Shift+B"],["Обнови драйвера на видеокартата","Update the graphics driver"]]],
+["cam","📷","hw",3,["Камера/микрофон в Teams/Zoom","Camera/Mic in Teams/Zoom"],[["Провери разрешенията за камера и микрофон в Settings → Privacy","Check camera and mic permissions in Settings → Privacy"],["Затвори други приложения, които ползват камерата","Close other apps using the camera"],["Избери правилното устройство в настройките на приложението","Select the right device in the app settings"],["Рестартирай приложението","Restart the app"]]],
+["blue","💻","hw",10,["Син екран (BSOD)","Blue Screen (BSOD)"],[["Запиши кода на грешката","Note the error code"],["Провери системните файлове","Check system files","sfc /scannow"],["Провери паметта","Check memory","mdsched.exe"],["Обнови драйверите и Windows","Update drivers and Windows"],["Сканирай за зловреден софтуер","Scan for malware"]]],
+["disk","💾","sw",5,["Пълен диск","Disk Full"],[["Изпразни кошчето","Empty the Recycle Bin"],["Стартирай почистване на диска","Run Disk Cleanup","cleanmgr"],["Деинсталирай ненужни програми","Uninstall unused programs"],["Намери най-големите папки (Storage settings)","Find the largest folders (Storage settings)"]]],
+["update","⬆","sw",10,["Windows Update грешка","Windows Update Error"],[["Рестартирай компютъра и опитай пак","Restart and try again"],["Пусни Windows Update Troubleshooter","Run the Windows Update Troubleshooter"],["Поправи системните образи","Repair the system image","DISM /Online /Cleanup-Image /RestoreHealth"],["Провери свободното място на диска","Check free disk space"]]],
+["outlook","📧","sw",5,["Outlook не работи","Outlook Not Working"],[["Рестартирай Outlook","Restart Outlook"],["Стартирай в безопасен режим","Start in safe mode","outlook.exe /safe"],["Изключи добавките (add-ins)","Disable add-ins"],["Поправи профила в Control Panel → Mail","Repair the profile in Control Panel → Mail"]]],
+["office","📊","sw",5,["Word/Excel забива","Word/Excel Freezing"],[["Стартирай в безопасен режим","Start in safe mode","excel /safe"],["Изключи добавките","Disable add-ins"],["Използвай Quick Repair от Apps & features","Use Quick Repair from Apps & features"],["Обнови Office до последна версия","Update Office to the latest version"]]],
+["login","🔑","acc",3,["Не мога да вляза","Cannot Login"],[["Провери потребителското име и паролата","Check username and password"],["Провери дали Caps Lock е изключен","Make sure Caps Lock is off"],["Опитай смяна на паролата","Try resetting the password"],["Провери връзката с домейна","Check the domain connection"],["Свържи се с администратор","Contact your administrator"]]],
+["mouse","🖱","hw",3,["Мишка/клавиатура не работят","Mouse/Keyboard Not Working"],[["Смени USB порта или батериите","Try another USB port or replace the batteries"],["Извади и включи отново безжичния приемник","Unplug and replug the wireless receiver"],["Провери Device Manager за грешки","Check Device Manager for errors","devmgmt.msc"],["Рестартирай компютъра","Restart the computer"]]],
+["battery","🔋","hw",5,["Батерията се изтощава бързо","Battery Drains Fast"],[["Генерирай отчет за батерията","Generate a battery report","powercfg /batteryreport"],["Намали яркостта и включи Battery Saver","Lower brightness and enable Battery Saver"],["Затвори програмите, които хабят енергия (Task Manager)","Close power-hungry apps (Task Manager)"],["Ако износването е голямо, смени батерията","If wear is high, replace the battery"]]],
+["heat","🔥","hw",5,["Прегряване / шумен вентилатор","Overheating / Loud Fan"],[["Почисти вентилационните отвори от прах","Clean dust from the vents"],["Не слагай лаптопа върху мека повърхност","Don’t place the laptop on soft surfaces"],["Провери кой процес товари процесора","Check which process loads the CPU","Ctrl+Shift+Esc"],["Обнови BIOS и драйверите","Update BIOS and drivers"]]],
+["boot","⏻","hw",10,["Компютърът не стартира","PC Won’t Boot"],[["Откачи USB устройствата и опитай пак","Unplug USB devices and try again"],["Провери захранването и кабелите","Check power and cables"],["Влез в Recovery и пусни Startup Repair","Enter Recovery and run Startup Repair"],["От командния ред на Recovery поправи boot записа","From the Recovery prompt repair the boot record","bootrec /fixmbr && bootrec /fixboot"]]],
+["browser","🧩","sw",4,["Браузърът е бавен или се срива","Browser Slow or Crashing"],[["Изчисти кеша и бисквитките","Clear cache and cookies","Ctrl+Shift+Del"],["Изключи ненужните разширения","Disable unnecessary extensions"],["Обнови браузъра","Update the browser"],["Тествай в режим инкогнито","Test in incognito mode"]]],
+["freeze","🧊","sw",3,["Програма не отговаря","App Not Responding"],[["Изчакай 30 секунди","Wait 30 seconds"],["Затвори я от Task Manager","End it in Task Manager","Ctrl+Shift+Esc"],["Принудително затваряне","Force close","taskkill /f /im name.exe"],["Рестартирай и обнови програмата","Restart and update the app"]]],
+["pwd","🔓","acc",4,["Забравена парола","Forgotten Password"],[["Използвай „Forgot password“ / Reset password","Use Forgot password / Reset password"],["Провери имейла за линк (и в спама)","Check your email for the link (and spam)"],["За локален акаунт: диск за нулиране или въпросите за сигурност","For local accounts: use a reset disk or security questions"],["За фирмен акаунт се обърни към администратор","For a work account contact your admin"]]],
+["lock","🚫","acc",3,["Заключен акаунт","Account Locked Out"],[["Изчакай 15–30 минути","Wait 15–30 minutes"],["Провери за стари запазени пароли на други устройства","Check other devices for saved old passwords"],["Смени паролата","Change your password"],["Поискай отключване от администратор","Ask an admin to unlock it"]]],
+["share","📁","net",5,["Няма достъп до мрежова папка","Can’t Access Network Folder"],[["Провери дали си в същата мрежа или VPN","Check you’re on the same network or VPN"],["Пингни сървъра","Ping the server","ping server-name"],["Свържи диска отново","Reconnect the drive","net use Z: \\\\server\\share"],["Поискай проверка на правата от администратор","Ask the admin to check your permissions"]]],
+["rdp","🖧","net",5,["Remote Desktop не се свързва","Remote Desktop Not Connecting"],[["Провери дали отдалеченият компютър е включен","Check the remote PC is powered on"],["Провери VPN връзката","Verify the VPN connection"],["Тествай порт 3389","Test port 3389","Test-NetConnection host -Port 3389"],["Провери дали Remote Desktop е разрешен","Check that Remote Desktop is enabled"]]]
+];
+const CATS=["all","net","hw","sw","acc"];
+let L=(()=>{try{return localStorage.getItem("lang")||"bg"}catch(e){return"bg"}})(),cat="all",cur=null,done=[];
+const $=s=>document.querySelector(s),T=()=>UI[L],li=L=>L==="bg"?0:1;
 
-  if (issue === "slow") {
-    result = `✔ Check CPU usage (Task Manager)
-✔ Check RAM usage
-✔ Disable startup programs
-✔ Scan for malware
-✔ Clean temporary files
-✔ Check disk usage (SSD/HDD)
-✔ Restart the computer`;
-  }
+function texts(){const t=T();document.documentElement.lang=L;
+ ["eb","sb","cta","n1","n2","ld","ld2","h2a","h2b"].forEach(k=>$("#"+(k==="eb"||k==="sb"||k==="cta"||k==="ld"||k==="ld2"?{eb:"eb",sb:"sb",cta:"cta",ld:"ld",ld2:"ld2"}[k]:k)).textContent=t[k]);
+ $("#h1").textContent=t.h1;$("#h1").dataset.text=t.h1;$("#q").placeholder=t.ph;
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ $("#chips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${t[c]}</button>`).join("");
+ render();sys();if(cur&&!$("#panel").hidden)open(cur[0],true)}
+document.querySelector(".lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("lang",L)}catch(x){}texts()};
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;[...$("#chips").children].forEach(x=>x.classList.toggle("on",x===b));render()};
+$("#q").oninput=render;
 
-  if (issue === "internet") {
-    result = `✔ Check cable connection
-✔ Restart router
-✔ Run network troubleshooter
-✔ Flush DNS (ipconfig /flushdns)
-✔ Check IP configuration
-✔ Try another device
-✔ Contact ISP`;
-  }
+function render(){const q=$("#q").value.toLowerCase().trim(),i=li(L),t=T();
+ const R=D.filter(d=>(cat==="all"||d[2]===cat)&&(!q||(d[4][i]+" "+t[d[2]]+" "+d[5].map(s=>s[i]).join(" ")).toLowerCase().includes(q)));
+ $("#grid").innerHTML=R.length?R.map(d=>`<button class="card" data-id="${d[0]}"><div class="ic">${d[1]}</div><h3>${d[4][i]}</h3><small>${t[d[2]]} · ~${d[3]} ${t.min}</small></button>`).join(""):`<div class="empty">${t.no}</div>`}
+$("#grid").onclick=e=>{const b=e.target.closest(".card");if(b)open(b.dataset.id)};
+$("#grid").addEventListener("mousemove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`});
+$("#grid").addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(c)c.style.transform=""});
 
-  if (issue === "printer") {
-    result = `✔ Ensure printer is powered ON
-✔ Check USB / network connection
-✔ Restart Print Spooler service
-✔ Set as default printer
-✔ Reinstall printer drivers
-✔ Check for paper/jam issues`;
-  }
+function open(id,keep){const d=D.find(x=>x[0]===id),i=li(L),t=T(),old=keep?done.slice():null;cur=d;done=old||d[5].map(()=>false);
+ const p=$("#panel");p.hidden=false;
+ p.innerHTML=`<div class="ph"><div><h3>${d[1]} ${d[4][i]}</h3><span class="tag">${t[d[2]]} · ~${d[3]} ${t.min}</span></div><button class="btn" id="x">${t.x}</button></div>
+ <div class="bar"><i id="pb"></i></div>
+ <div id="steps">${d[5].map((s,n)=>`<label class="step" style="animation-delay:${keep?0:n*90}ms"><input type="checkbox" data-i="${n}"${done[n]?" checked":""}><div><span>${s[i]}</span>${s[2]?`<br><code>${s[2]}<button class="cp" data-cmd="${s[2]}">Copy</button></code>`:""}</div></label>`).join("")}</div>
+ <div class="fin" id="fin">${t.fin}</div>`;
+ $("#x").onclick=()=>{p.hidden=true;setColor(null)};
+ $("#steps").onchange=e=>{const n=+e.target.dataset.i;done[n]=e.target.checked;e.target.closest(".step").classList.toggle("done",e.target.checked);upd()};
+ p.onclick=e=>{const c=e.target.closest(".cp");if(c)copy(c.dataset.cmd,c)};
+ [...document.querySelectorAll(".step")].forEach((s,n)=>s.classList.toggle("done",done[n]));upd();
+ if(!keep){p.scrollIntoView({behavior:"smooth",block:"start"});setColor(id)}}
+function upd(){const n=done.filter(Boolean).length;$("#pb").style.width=(n/done.length*100)+"%";$("#fin").style.display=n===done.length?"block":"none"}
+function copy(t,b){const ok=()=>{const o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1200)};
+ try{navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok))}catch(e){fb(t,ok)}}
+function fb(t,ok){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
 
-  if (issue === "vpn") {
-    result = `✔ Check internet connection
-✔ Verify credentials
-✔ Restart VPN client
-✔ Change VPN server
-✔ Check firewall settings
-✔ Reinstall VPN software`;
-  }
+function sys(){const u=navigator.userAgent,t=T(),c=navigator.connection;
+ const os=/Windows/.test(u)?"Windows":/Android/.test(u)?"Android":/iPhone|iPad/.test(u)?"iOS":/Mac/.test(u)?"macOS":/Linux/.test(u)?"Linux":"?";
+ const br=/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"?";
+ const draw=o=>{const v=[o,br,screen.width+"×"+screen.height,navigator.language,navigator.onLine?t.on:t.off,c&&c.downlink?c.downlink+" Mbps":t.na];
+  $("#sysg").innerHTML=t.k.map((k,n)=>`<div><small>${k}</small><b>${v[n]}</b>${n===0&&/Windows/.test(o)?`<small style="margin-top:6px">${t.ed}</small>`:""}</div>`).join("")};
+ draw(os);
+ if(os==="Windows"&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["platformVersion"]).then(h=>draw(parseInt(h.platformVersion)>=13?"Windows 11":"Windows 10")).catch(()=>{})}
+addEventListener("online",sys);addEventListener("offline",sys);
 
-  if (issue === "outlook") {
-    result = `✔ Restart Outlook
-✔ Check internet connection
-✔ Repair Outlook profile
-✔ Disable add-ins
-✔ Re-enter email credentials
-✔ Check mail server status`;
-  }
-
-  if (issue === "wifi") {
-    result = `✔ Restart router
-✔ Forget and reconnect network
-✔ Update WiFi drivers
-✔ Move closer to router
-✔ Check interference
-✔ Reset network settings`;
-  }
-
-  if (issue === "blue") {
-    result = `✔ Note error code
-✔ Restart system
-✔ Update drivers
-✔ Run Windows Update
-✔ Check RAM (Windows Memory Diagnostic)
-✔ Scan for malware
-✔ Check hardware issues`;
-  }
-
-  if (issue === "login") {
-    result = `✔ Check username/password
-✔ Ensure Caps Lock is off
-✔ Try password reset
-✔ Check domain connection
-✔ Restart computer
-✔ Contact administrator`;
-  }
-
-  if (issue === "usb") {
-    result = `✔ Try different USB port
-✔ Restart computer
-✔ Update USB drivers
-✔ Check Device Manager
-✔ Test with another device
-✔ Enable USB in BIOS`;
-  }
-
-  if (issue === "audio") {
-    result = `✔ Check volume levels
-✔ Check output device
-✔ Restart audio services
-✔ Update audio drivers
-✔ Test with headphones
-✔ Check system sound settings`;
-  }
-
-  document.getElementById("result").innerText = result;
-}
+// 3D: неонова решетка + въртящ се обект
+let tgt=0x33ff66;const CC={net:0x33ff66,hw:0xffb000,sw:0x00e5ff,acc:0xff4d6d};
+function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x33ff66}
+(function(){
+ if(typeof THREE==="undefined")return;
+ const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);
+ S.fog=new THREE.Fog(0x020a04,8,32);C.position.set(0,1.2,6);
+ const grid=new THREE.GridHelper(60,60,0xffb000,0xffb000);grid.material.transparent=true;grid.material.opacity=.45;grid.position.y=-2;S.add(grid);
+ const top=grid.clone();top.position.y=9;S.add(top);
+ const obj=new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,1),new THREE.MeshBasicMaterial({color:tgt,wireframe:true}));obj.position.set(0,1.2,-2);S.add(obj);
+ const core=new THREE.Mesh(new THREE.OctahedronGeometry(.6),new THREE.MeshBasicMaterial({color:0xffb000,wireframe:true}));obj.add(core);
+ const pg=new THREE.BufferGeometry(),pa=[];for(let i=0;i<300;i++)pa.push((Math.random()-.5)*40,Math.random()*10-2,(Math.random()-.5)*30-6);
+ pg.setAttribute("position",new THREE.Float32BufferAttribute(pa,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x33ff66,size:.06}));S.add(pts);
+ let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function size(){R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}size();addEventListener("resize",size);
+ const col=new THREE.Color(tgt),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let z=0;
+ (function loop(){
+  col.lerp(new THREE.Color(tgt),.06);obj.material.color.copy(col);
+  if(!still){z=(z+.015)%1;grid.position.z=z;top.position.z=z;obj.rotation.y+=.008;obj.rotation.x+=.004;core.rotation.y-=.02;pts.rotation.y+=.0006}
+  C.position.x+=(mx*3-C.position.x)*.04;C.position.y+=(1.2-my*1.5-C.position.y)*.04;C.lookAt(0,.8,-3);
+  R.render(S,C);requestAnimationFrame(loop)})();
+})();
+texts();
 </script>
-
 </body>
 </html>
