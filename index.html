@@ -3,57 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>root@it-helper:~# Viktor Hristev</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Russo+One&display=swap">
+<title>IT Помощник – Viktor Hristev</title>
 <style>
-:root{--bg:#020a04;--surf:#04140a;--text:#b6ffc8;--mute:#4f8f64;--cy:#33ff66;--mg:#ffb000;--yl:#7dffa0;--ok:#33ff66;color-scheme:dark;
---hf:"JetBrains Mono",ui-monospace,Consolas,monospace;--mf:"JetBrains Mono",ui-monospace,Consolas,monospace;
+:root{--bg:#fbfbfd;--surf:#fff;--text:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--acc:#0071e3;--ok:#30a14e;--sh:0 4px 24px rgba(0,0,0,.06);
+--mf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surf:#1c1c1e;--text:#f5f5f7;--mute:#98989d;--line:#38383a;--acc:#2997ff;--sh:0 4px 24px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#000;--surf:#1c1c1e;--text:#f5f5f7;--mute:#98989d;--line:#38383a;--acc:#2997ff;--sh:0 4px 24px rgba(0,0,0,.5)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mf);font-size:15px;line-height:1.6;text-shadow:0 0 6px rgba(51,255,102,.35)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:rgba(2,10,4,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--cy)}
-nav b{color:var(--cy);font-weight:700}nav div{display:flex;gap:18px;align-items:center}nav a{color:var(--text);text-decoration:none;font-size:13px}nav a::before{content:"./";color:var(--mg)}nav a:hover{color:var(--mg)}
-.lang{display:flex;border:1px solid var(--mg)}.lang button{background:none;border:0;color:var(--mg);font:700 12px var(--mf);padding:6px 10px;cursor:pointer}.lang button.on{background:var(--mg);color:#000}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mf);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav b{font-weight:600;font-size:17px}nav div{display:flex;gap:16px;align-items:center}nav a{color:var(--text);text-decoration:none;font-size:14px;opacity:.8}nav a:hover{opacity:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lang button{background:none;border:0;color:var(--text);font:600 12px var(--mf);padding:7px 12px;cursor:pointer}.lang button.on{background:var(--text);color:var(--bg)}
+.theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:15px}
 .hero{min-height:74vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
-.eyebrow{color:var(--mg);font-size:14px;margin:0 0 12px}.eyebrow::before{content:"root@helper:~$ ";color:var(--cy)}
-h1{font-weight:700;font-size:clamp(34px,7vw,76px);line-height:1.1;margin:0;color:var(--cy);text-shadow:0 0 18px var(--cy)}
-h1::after{content:"█";margin-left:.12em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.sub{color:var(--mute);max-width:620px;font-size:16px;margin:22px 0 30px}
-.btn{background:transparent;color:var(--cy);border:1px solid var(--cy);padding:12px 26px;font:700 14px var(--mf);cursor:pointer;text-decoration:none;display:inline-block;transition:.15s}
-.btn::before{content:"> "}.btn:hover{background:var(--cy);color:#000;text-shadow:none;box-shadow:0 0 22px var(--cy)}
-section{max-width:1040px;margin:0 auto;padding:56px 22px}
-h2{font-size:clamp(22px,3.6vw,34px);margin:0 0 6px;color:var(--cy)}h2::before{content:"$ ";color:var(--mg)}
-.lead{color:var(--mute);margin:0 0 26px}.lead::before{content:"# "}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.search{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--cy);background:rgba(4,20,10,.85);color:var(--cy);font:16px var(--mf);outline:none;border-radius:0;caret-color:var(--cy)}
-.search:focus{box-shadow:0 0 16px rgba(51,255,102,.5)}.search::placeholder{color:var(--mute)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--mute);background:transparent;color:var(--text);padding:9px 14px;font:13px var(--mf);cursor:pointer}
-.chip.on{border-color:var(--cy);color:#000;background:var(--cy);text-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{background:rgba(4,20,10,.88);border:1px solid rgba(51,255,102,.4);padding:18px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
-.card:hover{border-color:var(--cy);background:rgba(51,255,102,.08);box-shadow:0 0 20px rgba(51,255,102,.35)}
-.card .ic{font-size:26px}.card h3{margin:8px 0 4px;font-size:15px;color:var(--cy)}.card h3::before{content:"> ";color:var(--mg)}.card small{color:var(--mute)}
-.empty{color:var(--mute);padding:24px 0}
-#panel{margin-top:22px;background:rgba(2,10,4,.94);border:1px solid var(--cy);box-shadow:0 0 28px rgba(51,255,102,.25);padding:0 26px 26px}
-#panel::before{content:"● ● ●   root@helper:~/fix$";display:block;margin:0 -26px 20px;padding:9px 16px;border-bottom:1px solid var(--cy);color:var(--mg);font-size:13px;background:rgba(51,255,102,.07)}
-.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.ph h3{font-size:24px;margin:0;color:var(--cy)}.tag{color:var(--mg);font-size:13px}
-.bar{height:8px;border:1px solid var(--cy);margin:20px 0}.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px);transition:width .4s}
-.step{display:flex;gap:14px;padding:12px 0;border-top:1px dashed rgba(79,143,100,.5);cursor:pointer;opacity:0;animation:in .4s forwards}@keyframes in{to{opacity:1}}
-.step input{width:20px;height:20px;accent-color:var(--cy);flex:none;margin-top:3px}.step.done span{text-decoration:line-through;color:var(--mute)}
-.step code{display:inline-flex;gap:8px;align-items:center;margin-top:6px;background:#000;border:1px solid var(--mg);color:var(--mg);padding:3px 4px 3px 10px;font-size:13px}.step code::before{content:"$";color:var(--cy)}
-.cp{border:0;background:var(--mg);color:#000;font:700 11px var(--mf);padding:3px 9px;cursor:pointer;text-shadow:none}
-.fin{display:none;margin-top:18px;color:var(--cy);font-size:18px;font-weight:700;text-shadow:0 0 10px var(--cy)}
+.eyebrow{color:var(--acc);font-weight:600;font-size:17px;margin:0 0 8px}
+h1{font-weight:700;font-size:clamp(40px,8vw,84px);line-height:1.05;letter-spacing:-.03em;margin:0}
+.sub{font-size:clamp(18px,2.4vw,26px);color:var(--mute);max-width:640px;margin:18px 0 28px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:99px;padding:13px 26px;font:17px var(--mf);cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc);padding:9px 18px;font-size:15px}.btn.ghost:hover{background:var(--acc);color:#fff}.acts{display:flex;gap:8px;flex-wrap:wrap}
+section{max-width:1000px;margin:0 auto;padding:60px 24px}
+h2{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;margin:0 0 8px}.lead{color:var(--mute);font-size:19px;margin:0 0 28px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.search{flex:1;min-width:220px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--text);font:17px var(--mf);outline:none}
+.search:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}.search::placeholder{color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surf);color:var(--text);padding:10px 16px;border-radius:99px;cursor:pointer;font:15px var(--mf)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surf);border-radius:22px;padding:22px;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;transition:transform .25s ease,border-color .25s;text-align:left;color:var(--text);font:inherit;will-change:transform}
+.card:hover{border-color:var(--acc)}.card .ic{font-size:34px}.card h3{margin:12px 0 4px;font-size:18px}.card small{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:30px 0}
+#panel{margin-top:22px;background:var(--surf);border-radius:28px;padding:32px;box-shadow:var(--sh)}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.ph h3{font-size:30px;margin:0 0 4px}.tag{color:var(--mute);font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:22px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;opacity:0;animation:in .45s forwards}@keyframes in{to{opacity:1}}
+.step input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:2px}.step.done span{text-decoration:line-through;color:var(--mute)}
+.step code{display:inline-flex;gap:8px;align-items:center;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 10px;font:13px var(--mono)}
+.cp{border:0;background:var(--acc);color:#fff;border-radius:6px;padding:3px 9px;font:12px var(--mf);cursor:pointer}
+.fin{display:none;margin-top:20px;color:var(--ok);font-size:22px;font-weight:600;text-align:center}
 .sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.sys div{background:rgba(4,20,10,.88);border-left:3px solid var(--cy);padding:14px 16px}.sys small{display:block;color:var(--mute);font-size:11px}.sys b{color:var(--mg);word-break:break-word}
-footer{text-align:center;color:var(--mute);padding:36px 20px 60px;font-size:13px}
-@media (prefers-reduced-motion:reduce){h1::after{animation:none}.step{animation:none;opacity:1}}
+.sys div{background:var(--surf);border-radius:18px;padding:18px;box-shadow:var(--sh)}.sys small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.sys b{font-size:17px;word-break:break-word}
+footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:14px}
+#fav{margin-bottom:6px}.fr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.lb{color:var(--mute);font-size:14px;font-weight:600}
+.mini{border:1px solid var(--line);background:var(--surf);color:var(--text);border-radius:99px;padding:6px 12px;font:14px var(--mf);cursor:pointer}.mini:hover{border-color:var(--acc)}
+@media print{nav,.hero,#bg,.tools,#fav,#grid,#sys,footer,.acts,#issues>h2,#issues>.lead{display:none!important}body,#panel{background:#fff!important;color:#000!important;box-shadow:none!important}#panel{padding:0!important}.step{opacity:1!important;animation:none!important}.step code{background:#fff!important;color:#000!important}.cp{display:none}#panel::after{content:"viktorhristev.com";display:block;margin-top:24px;color:#666;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.step{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas>
-<nav><b>root@helper:~$</b><div><a href="#issues" id="n1"></a><a href="#sys" id="n2"></a><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div></div></nav>
+<nav><b>🛠 IT Помощник</b><div><a href="#issues" id="n1"></a><a href="#sys" id="n2"></a><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div><button class="theme" id="tg" aria-label="Theme">◐</button></div></nav>
 
 <header class="hero">
 <p class="eyebrow" id="eb"></p>
@@ -65,6 +65,7 @@ footer{text-align:center;color:var(--mute);padding:36px 20px 60px;font-size:13px
 <section id="issues">
 <h2 id="h2a"></h2><p class="lead" id="ld"></p>
 <div class="tools"><input class="search" id="q" type="search"><div class="chips" id="chips"></div></div>
+<div id="fav"></div>
 <div class="grid" id="grid"></div>
 <div id="panel" hidden></div>
 </section>
@@ -75,8 +76,8 @@ footer{text-align:center;color:var(--mute);padding:36px 20px 60px;font-size:13px
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const UI={
-bg:{eb:"IT Сървис Деск",h1:"Какво не работи?",sb:"Избери проблем и следвай стъпките, за да го отстраниш.",cta:"Към проблемите",n1:"Проблеми",n2:"Система",h2a:"Диагностика",ld:"Търси или избери категория.",ph:"Търси: принтер, wifi, парола…",no:"Няма намерени проблеми.",h2b:"Моята система",ld2:"Данни за твоето устройство.",x:"Затвори",fin:"✔ Всички стъпки са изпълнени",all:"Всички",net:"Мрежа",hw:"Хардуер",sw:"Софтуер",acc:"Акаунти",k:["Операционна система","Браузър","Резолюция","Език","Статус","Скорост на връзката"],on:"🟢 Онлайн",off:"🔴 Офлайн",na:"не е налична",min:"мин",ed:"10/11 се познава само в Chrome/Edge. Pro/Home браузърът не вижда – провери с winver"},
-en:{eb:"IT Service Desk",h1:"What’s broken?",sb:"Pick a problem and follow the steps to fix it.",cta:"Browse problems",n1:"Problems",n2:"System",h2a:"Diagnostics",ld:"Search or pick a category.",ph:"Search: printer, wifi, password…",no:"No problems found.",h2b:"My system",ld2:"Details about your device.",x:"Close",fin:"✔ All steps completed",all:"All",net:"Network",hw:"Hardware",sw:"Software",acc:"Accounts",k:["Operating system","Browser","Resolution","Language","Status","Connection speed"],on:"🟢 Online",off:"🔴 Offline",na:"not available",min:"min",ed:"10/11 is detectable only in Chrome/Edge. Pro/Home can’t be seen by a browser – check with winver"}};
+bg:{eb:"Service Desk",h1:"Какво не работи?",sb:"Избери проблем и следвай стъпките, за да го отстраниш.",cta:"Към проблемите",n1:"Проблеми",n2:"Система",h2a:"Диагностика",ld:"Търси или избери категория.",ph:"Търси: принтер, wifi, парола…",no:"Няма намерени проблеми.",h2b:"Моята система",ld2:"Данни за твоето устройство.",x:"Затвори",fin:"✔ Всички стъпки са изпълнени",all:"Всички",net:"Мрежа",hw:"Хардуер",sw:"Софтуер",acc:"Акаунти",k:["Операционна система","Браузър","Резолюция","Език","Статус","Скорост на връзката"],on:"🟢 Онлайн",off:"🔴 Офлайн",na:"не е налична",min:"мин",mac:"Mac",lin:"Linux",mob:"Телефони",prt:"Принтери",favl:"Любими",rec:"Последно гледани",fav1:"☆ Любим",faved:"★ В любими",pr:"Принтирай / PDF",ed:"10/11 се познава само в Chrome/Edge. Pro/Home браузърът не вижда – провери с winver"},
+en:{eb:"Service Desk",h1:"What’s broken?",sb:"Pick a problem and follow the steps to fix it.",cta:"Browse problems",n1:"Problems",n2:"System",h2a:"Diagnostics",ld:"Search or pick a category.",ph:"Search: printer, wifi, password…",no:"No problems found.",h2b:"My system",ld2:"Details about your device.",x:"Close",fin:"✔ All steps completed",all:"All",net:"Network",hw:"Hardware",sw:"Software",acc:"Accounts",k:["Operating system","Browser","Resolution","Language","Status","Connection speed"],on:"🟢 Online",off:"🔴 Offline",na:"not available",min:"min",mac:"Mac",lin:"Linux",mob:"Phones",prt:"Printers",favl:"Favorites",rec:"Recently viewed",fav1:"☆ Favorite",faved:"★ Favorited",pr:"Print / PDF",ed:"10/11 is detectable only in Chrome/Edge. Pro/Home can’t be seen by a browser – check with winver"}};
 // [id, icon, cat, minutes, [titleBG,titleEN], steps: [bg, en, cmd?]]
 const D=[
 ["slow","🐢","sw",5,["Бавен компютър","Slow PC"],[["Отвори Task Manager и виж CPU, RAM и диск","Open Task Manager and check CPU, RAM and disk","Ctrl+Shift+Esc"],["Изключи ненужните програми при стартиране","Disable unnecessary startup programs"],["Изчисти временните файлове","Clean temporary files","cleanmgr"],["Сканирай за зловреден софтуер","Scan for malware"],["Рестартирай компютъра","Restart the computer"]]],
@@ -105,9 +106,32 @@ const D=[
 ["pwd","🔓","acc",4,["Забравена парола","Forgotten Password"],[["Използвай „Forgot password“ / Reset password","Use Forgot password / Reset password"],["Провери имейла за линк (и в спама)","Check your email for the link (and spam)"],["За локален акаунт: диск за нулиране или въпросите за сигурност","For local accounts: use a reset disk or security questions"],["За фирмен акаунт се обърни към администратор","For a work account contact your admin"]]],
 ["lock","🚫","acc",3,["Заключен акаунт","Account Locked Out"],[["Изчакай 15–30 минути","Wait 15–30 minutes"],["Провери за стари запазени пароли на други устройства","Check other devices for saved old passwords"],["Смени паролата","Change your password"],["Поискай отключване от администратор","Ask an admin to unlock it"]]],
 ["share","📁","net",5,["Няма достъп до мрежова папка","Can’t Access Network Folder"],[["Провери дали си в същата мрежа или VPN","Check you’re on the same network or VPN"],["Пингни сървъра","Ping the server","ping server-name"],["Свържи диска отново","Reconnect the drive","net use Z: \\\\server\\share"],["Поискай проверка на правата от администратор","Ask the admin to check your permissions"]]],
-["rdp","🖧","net",5,["Remote Desktop не се свързва","Remote Desktop Not Connecting"],[["Провери дали отдалеченият компютър е включен","Check the remote PC is powered on"],["Провери VPN връзката","Verify the VPN connection"],["Тествай порт 3389","Test port 3389","Test-NetConnection host -Port 3389"],["Провери дали Remote Desktop е разрешен","Check that Remote Desktop is enabled"]]]
+["rdp","🖧","net",5,["Remote Desktop не се свързва","Remote Desktop Not Connecting"],[["Провери дали отдалеченият компютър е включен","Check the remote PC is powered on"],["Провери VPN връзката","Verify the VPN connection"],["Тествай порт 3389","Test port 3389","Test-NetConnection host -Port 3389"],["Провери дали Remote Desktop е разрешен","Check that Remote Desktop is enabled"]]],
+["mac_slow","🍎","mac",5,["Бавен Mac","Slow Mac"],[["Отвори Activity Monitor и виж кое товари процесора","Open Activity Monitor and see what loads the CPU","open -a 'Activity Monitor'"],["Махни ненужните програми от Login Items","Remove unneeded Login Items (System Settings → General)"],["Освободи място от Apple menu → About This Mac → Storage","Free up space in Apple menu → About This Mac → Storage"],["Обнови macOS и рестартирай","Update macOS and restart"]]],
+["mac_wifi","🍎","mac",4,["Wi‑Fi не работи на Mac","Wi‑Fi Not Working on Mac"],[["Изключи и включи Wi‑Fi","Toggle Wi‑Fi off and on"],["Забрави мрежата и се свържи отново","Forget the network and reconnect"],["Изчисти DNS кеша","Flush the DNS cache","sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"],["Рестартирай рутера","Restart the router"]]],
+["mac_freeze","🍎","mac",3,["Mac замръзва","Mac Freezing"],[["Принудително затвори програмата","Force quit the app","Cmd+Option+Esc"],["Рестартирай Mac","Restart the Mac"],["Стартирай в Safe Mode (Shift при Intel; задръж Power при Apple silicon)","Boot in Safe Mode (Shift on Intel; hold Power on Apple silicon)"],["Пусни First Aid в Disk Utility","Run First Aid in Disk Utility"]]],
+["mac_boot","🍎","mac",10,["Mac не стартира","Mac Won’t Boot"],[["Провери зарядното и кабела","Check the charger and cable"],["Задръж Power 10 секунди и опитай пак","Hold Power for 10 seconds and try again"],["Влез в macOS Recovery","Enter macOS Recovery"],["Пусни First Aid в Disk Utility","Run First Aid in Disk Utility"]]],
+["lin_net","🐧","lin",4,["Няма мрежа в Linux","No Network on Linux"],[["Виж състоянието на връзките","Check connection status","nmcli device status"],["Провери IP адреса","Check the IP address","ip a"],["Рестартирай NetworkManager","Restart NetworkManager","sudo systemctl restart NetworkManager"],["Тествай връзката","Test connectivity","ping 8.8.8.8"]]],
+["lin_disk","🐧","lin",5,["Пълен диск в Linux","Disk Full on Linux"],[["Виж заетото място","Check disk usage","df -h"],["Намери най-големите папки","Find the largest folders","sudo du -h --max-depth=1 / | sort -h"],["Изчисти ненужните пакети","Clean unused packages","sudo apt autoremove && sudo apt clean"],["Ограничи размера на логовете","Limit the journal size","sudo journalctl --vacuum-size=200M"]]],
+["lin_svc","🐧","lin",5,["Услуга не стартира","Service Won’t Start"],[["Виж статуса на услугата","Check the service status","systemctl status name"],["Прочети последните логове","Read the latest logs","journalctl -xe"],["Провери конфигурацията за грешки","Check the config for errors"],["Рестартирай услугата","Restart the service","sudo systemctl restart name"]]],
+["lin_apt","🐧","lin",5,["Грешка при apt","apt Errors"],[["Обнови списъците с пакети","Update package lists","sudo apt update"],["Довърши прекъснатите инсталации","Finish interrupted installs","sudo dpkg --configure -a"],["Поправи счупените зависимости","Fix broken dependencies","sudo apt --fix-broken install"],["Провери дали друг процес не ползва apt","Check that no other process is using apt"]]],
+["ph_wifi","📱","mob",3,["Телефонът не се свързва към Wi‑Fi","Phone Won’t Connect to Wi‑Fi"],[["Включи и изключи самолетния режим","Toggle Airplane mode"],["Забрави мрежата и въведи паролата отново","Forget the network and re-enter the password"],["Рестартирай телефона","Restart the phone"],["Нулирай мрежовите настройки","Reset network settings"]]],
+["ph_batt","🔋","mob",4,["Батерията на телефона се изтощава бързо","Phone Battery Drains Fast"],[["Виж кои приложения хабят най-много","See which apps use the most battery"],["Намали яркостта и включи Low Power / Battery Saver","Lower brightness and enable Low Power / Battery Saver"],["Ограничи фоновата активност","Limit background activity"],["Провери здравето на батерията в настройките","Check battery health in settings"]]],
+["ph_stor","💾","mob",5,["Паметта на телефона е пълна","Phone Storage Full"],[["Виж какво заема място в Storage","See what takes space in Storage"],["Изтрий големи видеа и ненужни приложения","Delete large videos and unused apps"],["Изчисти кеша на приложенията","Clear app cache"],["Архивирай снимките в облака","Back up photos to the cloud"]]],
+["ph_sig","📶","mob",4,["Няма сигнал или мобилни данни","No Signal or Mobile Data"],[["Включи и изключи самолетния режим","Toggle Airplane mode"],["Провери дали мобилните данни са включени","Check that mobile data is on"],["Извади и върни SIM картата","Remove and reinsert the SIM card"],["Нулирай мрежовите настройки или звънни на оператора","Reset network settings or call your carrier"]]],
+["ph_slow","🐌","mob",5,["Телефонът е бавен или замръзва","Phone Slow or Freezing"],[["Рестартирай телефона","Restart the phone"],["Затвори ненужните приложения","Close unused apps"],["Освободи място в паметта","Free up storage"],["Обнови системата и приложенията","Update the system and apps"]]],
+["pr_hp","🖨","prt",6,["HP принтер е офлайн","HP Printer Offline"],[["Провери дали „Use Printer Offline“ е изключено","Make sure Use Printer Offline is unchecked"],["Пусни HP Print and Scan Doctor","Run HP Print and Scan Doctor"],["Рестартирай Print Spooler","Restart Print Spooler","net stop spooler && net start spooler"],["Преинсталирай драйвера от hp.com","Reinstall the driver from hp.com"]]],
+["pr_canon","🖨","prt",6,["Canon не печата","Canon Not Printing"],[["Провери мигащите индикатори и касетите","Check blinking lights and cartridges"],["Освободи хартиения път","Clear the paper path"],["Премахни и добави принтера отново","Remove and re-add the printer"],["Обнови драйвера от canon.com","Update the driver from canon.com"]]],
+["pr_epson","🖨","prt",6,["Epson не печата или мига","Epson Not Printing or Blinking"],[["Провери касетите и индикаторите","Check cartridges and indicator lights"],["Пусни Nozzle Check и Head Cleaning от утилитата","Run Nozzle Check and Head Cleaning from the utility"],["Отвори Epson Status Monitor за грешки","Open Epson Status Monitor for errors"],["Преинсталирай драйвера от epson.com","Reinstall the driver from epson.com"]]],
+["pr_brother","🖨","prt",6,["Brother няма връзка или не печата","Brother No Connection / Not Printing"],[["Провери тонера и барабана","Check the toner and drum"],["Изключи принтера за 30 секунди","Power the printer off for 30 seconds"],["Свържи го отново към Wi‑Fi от менюто Network","Reconnect it to Wi‑Fi from the Network menu"],["Инсталирай драйвера от brother.com","Install the driver from brother.com"]]],
+["pr_jam","📄","prt",4,["Заседнала хартия","Paper Jam"],[["Изключи принтера","Turn the printer off"],["Издърпай хартията внимателно по посока на хода","Pull the paper gently in the direction of its path"],["Провери валяците за остатъци","Check the rollers for leftover scraps"],["Прелисти хартията преди зареждане","Fan the paper before loading"]]]
 ];
-const CATS=["all","net","hw","sw","acc"];
+const CATS=["all","net","hw","sw","acc","mac","lin","mob","prt"];
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=load("fav"),recs=load("rec");
+function renderFav(){const i=li(L),t=T(),f=id=>{const d=D.find(x=>x[0]===id);return d?`<button class="mini" data-id="${id}">${d[1]} ${d[4][i]}</button>`:""};
+ const part=(lb,a)=>a.length?`<div class="fr"><span class="lb">${lb}</span>${a.map(f).join("")}</div>`:"";
+ $("#fav").innerHTML=part("★ "+t.favl,favs)+part("🕘 "+t.rec,recs)}
 let L=(()=>{try{return localStorage.getItem("lang")||"bg"}catch(e){return"bg"}})(),cat="all",cur=null,done=[];
 const $=s=>document.querySelector(s),T=()=>UI[L],li=L=>L==="bg"?0:1;
 
@@ -116,29 +140,32 @@ function texts(){const t=T();document.documentElement.lang=L;
  $("#h1").textContent=t.h1;$("#h1").dataset.text=t.h1;$("#q").placeholder=t.ph;
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
  $("#chips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${t[c]}</button>`).join("");
- render();sys();if(cur&&!$("#panel").hidden)open(cur[0],true)}
+ render();renderFav();sys();if(cur&&!$("#panel").hidden)open(cur[0],true)}
 document.querySelector(".lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("lang",L)}catch(x){}texts()};
 $("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;[...$("#chips").children].forEach(x=>x.classList.toggle("on",x===b));render()};
 $("#q").oninput=render;
 
 function render(){const q=$("#q").value.toLowerCase().trim(),i=li(L),t=T();
  const R=D.filter(d=>(cat==="all"||d[2]===cat)&&(!q||(d[4][i]+" "+t[d[2]]+" "+d[5].map(s=>s[i]).join(" ")).toLowerCase().includes(q)));
- $("#grid").innerHTML=R.length?R.map(d=>`<button class="card" data-id="${d[0]}"><div class="ic">${d[1]}</div><h3>${d[4][i]}</h3><small>${t[d[2]]} · ~${d[3]} ${t.min}</small></button>`).join(""):`<div class="empty">${t.no}</div>`}
+ $("#grid").innerHTML=R.length?R.map(d=>`<button class="card" data-id="${d[0]}"><div class="ic">${d[1]}</div><h3>${favs.includes(d[0])?"★ ":""}${d[4][i]}</h3><small>${t[d[2]]} · ~${d[3]} ${t.min}</small></button>`).join(""):`<div class="empty">${t.no}</div>`}
 $("#grid").onclick=e=>{const b=e.target.closest(".card");if(b)open(b.dataset.id)};
 $("#grid").addEventListener("mousemove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`});
 $("#grid").addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(c)c.style.transform=""});
 
 function open(id,keep){const d=D.find(x=>x[0]===id),i=li(L),t=T(),old=keep?done.slice():null;cur=d;done=old||d[5].map(()=>false);
  const p=$("#panel");p.hidden=false;
- p.innerHTML=`<div class="ph"><div><h3>${d[1]} ${d[4][i]}</h3><span class="tag">${t[d[2]]} · ~${d[3]} ${t.min}</span></div><button class="btn" id="x">${t.x}</button></div>
+ p.innerHTML=`<div class="ph"><div><h3>${d[1]} ${d[4][i]}</h3><span class="tag">${t[d[2]]} · ~${d[3]} ${t.min}</span></div><div class="acts"><button class="btn ghost" id="st"></button><button class="btn ghost" id="pr">${t.pr}</button><button class="btn ghost" id="x">${t.x}</button></div></div>
  <div class="bar"><i id="pb"></i></div>
  <div id="steps">${d[5].map((s,n)=>`<label class="step" style="animation-delay:${keep?0:n*90}ms"><input type="checkbox" data-i="${n}"${done[n]?" checked":""}><div><span>${s[i]}</span>${s[2]?`<br><code>${s[2]}<button class="cp" data-cmd="${s[2]}">Copy</button></code>`:""}</div></label>`).join("")}</div>
  <div class="fin" id="fin">${t.fin}</div>`;
  $("#x").onclick=()=>{p.hidden=true;setColor(null)};
+ const sb=()=>{$("#st").textContent=favs.includes(id)?t.faved:t.fav1};sb();
+ $("#st").onclick=()=>{favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save("fav",favs);sb();renderFav();render()};
+ $("#pr").onclick=()=>{try{window.print()}catch(e){}};
  $("#steps").onchange=e=>{const n=+e.target.dataset.i;done[n]=e.target.checked;e.target.closest(".step").classList.toggle("done",e.target.checked);upd()};
  p.onclick=e=>{const c=e.target.closest(".cp");if(c)copy(c.dataset.cmd,c)};
  [...document.querySelectorAll(".step")].forEach((s,n)=>s.classList.toggle("done",done[n]));upd();
- if(!keep){p.scrollIntoView({behavior:"smooth",block:"start"});setColor(id)}}
+ if(!keep){recs=[id,...recs.filter(x=>x!==id)].slice(0,6);save("rec",recs);renderFav();p.scrollIntoView({behavior:"smooth",block:"start"});setColor(id)}}
 function upd(){const n=done.filter(Boolean).length;$("#pb").style.width=(n/done.length*100)+"%";$("#fin").style.display=n===done.length?"block":"none"}
 function copy(t,b){const ok=()=>{const o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1200)};
  try{navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok))}catch(e){fb(t,ok)}}
@@ -153,26 +180,27 @@ function sys(){const u=navigator.userAgent,t=T(),c=navigator.connection;
  if(os==="Windows"&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["platformVersion"]).then(h=>draw(parseInt(h.platformVersion)>=13?"Windows 11":"Windows 10")).catch(()=>{})}
 addEventListener("online",sys);addEventListener("offline",sys);
 
-// 3D: неонова решетка + въртящ се обект
-let tgt=0x33ff66;const CC={net:0x33ff66,hw:0xffb000,sw:0x00e5ff,acc:0xff4d6d};
-function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x33ff66}
+$("#fav").onclick=e=>{const b=e.target.closest(".mini");if(b)open(b.dataset.id)};
+// 3D сфера
+const root=document.documentElement;
+try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
+$("#tg").onclick=()=>{const dark=getComputedStyle(root).getPropertyValue("--bg").trim()==="#000";root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}};
+let tgt=0x0071e3;const CC={net:0x0071e3,hw:0xff9f0a,sw:0x30d158,acc:0xbf5af2,mac:0x8e8e93,lin:0xffd60a,mob:0x64d2ff,prt:0xff375f};
+function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x0071e3}
 (function(){
  if(typeof THREE==="undefined")return;
- const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);
- S.fog=new THREE.Fog(0x020a04,8,32);C.position.set(0,1.2,6);
- const grid=new THREE.GridHelper(60,60,0xffb000,0xffb000);grid.material.transparent=true;grid.material.opacity=.45;grid.position.y=-2;S.add(grid);
- const top=grid.clone();top.position.y=9;S.add(top);
- const obj=new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,1),new THREE.MeshBasicMaterial({color:tgt,wireframe:true}));obj.position.set(0,1.2,-2);S.add(obj);
- const core=new THREE.Mesh(new THREE.OctahedronGeometry(.6),new THREE.MeshBasicMaterial({color:0xffb000,wireframe:true}));obj.add(core);
- const pg=new THREE.BufferGeometry(),pa=[];for(let i=0;i<300;i++)pa.push((Math.random()-.5)*40,Math.random()*10-2,(Math.random()-.5)*30-6);
- pg.setAttribute("position",new THREE.Float32BufferAttribute(pa,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x33ff66,size:.06}));S.add(pts);
+ const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=5;
+ const g=new THREE.IcosahedronGeometry(1.7,3),sp=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:tgt,wireframe:true,transparent:true,opacity:.3}));S.add(sp);
+ sp.add(new THREE.Points(g,new THREE.PointsMaterial({color:tgt,size:.045})));
+ const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),new THREE.MeshBasicMaterial({color:tgt,wireframe:true,transparent:true,opacity:.5}));sp.add(inner);
  let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ addEventListener("scroll",()=>{cv.style.opacity=Math.max(0,1-scrollY/450)});
  function size(){R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}size();addEventListener("resize",size);
- const col=new THREE.Color(tgt),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let z=0;
+ const col=new THREE.Color(tgt),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
  (function loop(){
-  col.lerp(new THREE.Color(tgt),.06);obj.material.color.copy(col);
-  if(!still){z=(z+.015)%1;grid.position.z=z;top.position.z=z;obj.rotation.y+=.008;obj.rotation.x+=.004;core.rotation.y-=.02;pts.rotation.y+=.0006}
-  C.position.x+=(mx*3-C.position.x)*.04;C.position.y+=(1.2-my*1.5-C.position.y)*.04;C.lookAt(0,.8,-3);
+  col.lerp(new THREE.Color(tgt),.06);sp.material.color.copy(col);sp.children[0].material.color.copy(col);inner.material.color.copy(col);
+  if(!still){sp.rotation.y+=.003;sp.rotation.x+=.0012;inner.rotation.y-=.006}
+  sp.position.x+=(mx*.8-sp.position.x)*.05;sp.position.y+=(-my*.6-sp.position.y)*.05;sp.scale.setScalar(1+Math.sin(Date.now()/1200)*.02);
   R.render(S,C);requestAnimationFrame(loop)})();
 })();
 texts();
