@@ -30,9 +30,12 @@ h2{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;margin:0 0 8px}.lead{c
 .search:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}.search::placeholder{color:var(--mute)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surf);color:var(--text);padding:10px 16px;border-radius:99px;cursor:pointer;font:15px var(--mf)}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:var(--surf);border-radius:22px;padding:22px;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;transition:transform .25s ease,border-color .25s;text-align:left;color:var(--text);font:inherit;will-change:transform}
-.card:hover{border-color:var(--acc)}.card .ic{font-size:34px}.card h3{margin:12px 0 4px;font-size:18px}.card small{color:var(--mute);font-size:14px}
+.grid{margin-top:4px}.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.card{background:var(--surf);border-radius:14px;padding:11px 14px;box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;transition:transform .2s ease,border-color .2s;text-align:left;color:var(--text);font:inherit;will-change:transform;display:flex;gap:12px;align-items:center}
+.card:hover{border-color:var(--acc)}.card .ic{font-size:24px;flex:none}.card .tx{min-width:0}.card .t{display:block;font-size:15px;font-weight:600;line-height:1.3}.card small{color:var(--mute);font-size:12.5px}
+.grp{margin:0 0 6px}.grp summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;color:var(--mute);margin:16px 0 10px;display:flex;align-items:center;gap:8px;user-select:none}
+.grp summary::-webkit-details-marker{display:none}.grp summary::before{content:"▸";display:inline-block;transition:transform .2s;font-size:12px}.grp[open] summary::before{transform:rotate(90deg)}
+.grp summary em{font-style:normal;font-size:12px;background:var(--line);color:var(--text);border-radius:99px;padding:1px 8px}
 .empty{color:var(--mute);padding:30px 0}
 #panel{margin-top:22px;background:var(--surf);border-radius:28px;padding:32px;box-shadow:var(--sh)}
 .ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.ph h3{font-size:30px;margin:0 0 4px}.tag{color:var(--mute);font-size:15px}
@@ -145,9 +148,13 @@ document.querySelector(".lang").onclick=e=>{const b=e.target.closest("button");i
 $("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;[...$("#chips").children].forEach(x=>x.classList.toggle("on",x===b));render()};
 $("#q").oninput=render;
 
+const closed=new Set();
 function render(){const q=$("#q").value.toLowerCase().trim(),i=li(L),t=T();
  const R=D.filter(d=>(cat==="all"||d[2]===cat)&&(!q||(d[4][i]+" "+t[d[2]]+" "+d[5].map(s=>s[i]).join(" ")).toLowerCase().includes(q)));
- $("#grid").innerHTML=R.length?R.map(d=>`<button class="card" data-id="${d[0]}"><div class="ic">${d[1]}</div><h3>${favs.includes(d[0])?"★ ":""}${d[4][i]}</h3><small>${t[d[2]]} · ~${d[3]} ${t.min}</small></button>`).join(""):`<div class="empty">${t.no}</div>`}
+ const card=d=>`<button class="card" data-id="${d[0]}"><span class="ic">${d[1]}</span><span class="tx"><b class="t">${favs.includes(d[0])?"★ ":""}${d[4][i]}</b><small>${t[d[2]]} · ~${d[3]} ${t.min}</small></span></button>`;
+ if(!R.length){$("#grid").innerHTML=`<div class="empty">${t.no}</div>`;return}
+ if(cat==="all"&&!q)$("#grid").innerHTML=CATS.slice(1).map(c=>{const a=R.filter(d=>d[2]===c);return a.length?`<details class="grp" data-c="${c}"${closed.has(c)?"":" open"}><summary>${t[c]}<em>${a.length}</em></summary><div class="gg">${a.map(card).join("")}</div></details>`:""}).join("");
+ else $("#grid").innerHTML=`<div class="gg">${R.map(card).join("")}</div>`}
 $("#grid").onclick=e=>{const b=e.target.closest(".card");if(b)open(b.dataset.id)};
 $("#grid").addEventListener("mousemove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`});
 $("#grid").addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(c)c.style.transform=""});
@@ -181,6 +188,7 @@ function sys(){const u=navigator.userAgent,t=T(),c=navigator.connection;
 addEventListener("online",sys);addEventListener("offline",sys);
 
 $("#fav").onclick=e=>{const b=e.target.closest(".mini");if(b)open(b.dataset.id)};
+$("#grid").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.c){d.open?closed.delete(d.dataset.c):closed.add(d.dataset.c)}},true);
 // 3D сфера
 const root=document.documentElement;
 try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
