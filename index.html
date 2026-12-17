@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IT Помощник – Viktor Hristev</title>
+<title>root@it-helper:~# IT Помощник</title>
 <style>
-:root{--bg:#fbfbfd;--surf:#fff;--text:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--acc:#0071e3;--ok:#30a14e;--sh:0 4px 24px rgba(0,0,0,.06);
---mf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+:root{--bg:#000;--surf:#070b07;--text:#b8f5c4;--mute:#5f8f6b;--line:#16421f;--acc:#00ff5f;--ok:#00ff5f;--red:#ff4d4d;--sh:none;--glow:0 0 6px rgba(0,255,95,.45);
+--mf:ui-monospace,"JetBrains Mono","Fira Code","DejaVu Sans Mono",Menlo,Consolas,"Courier New",monospace;--mono:var(--mf);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surf:#1c1c1e;--text:#f5f5f7;--mute:#98989d;--line:#38383a;--acc:#2997ff;--sh:0 4px 24px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--bg:#000;--surf:#1c1c1e;--text:#f5f5f7;--mute:#98989d;--line:#38383a;--acc:#2997ff;--sh:0 4px 24px rgba(0,0,0,.5)}
+:root[data-theme="light"]{--bg:#030200;--surf:#0b0800;--text:#ffd88a;--mute:#9a7a3a;--line:#4a3510;--acc:#ffb000;--ok:#ffb000;--glow:0 0 6px rgba(255,176,0,.45)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mf);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -48,22 +47,132 @@ h2{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;margin:0 0 8px}.lead{c
 .sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .sys div{background:var(--surf);border-radius:18px;padding:18px;box-shadow:var(--sh)}.sys small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.sys b{font-size:17px;word-break:break-word}
 footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:14px}
+.bn{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
+.bt{position:relative;border:1px solid var(--line);border-radius:26px;padding:20px;text-align:left;cursor:pointer;color:var(--text);font:inherit;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 24%,var(--surf)),var(--surf));box-shadow:var(--sh);transition:transform .25s,box-shadow .25s}
+.bt:hover{transform:translateY(-3px) scale(1.01)}.bt .bi{font-size:38px;position:absolute;top:16px;left:20px}.bt b{font-size:18px}.bt small{color:var(--mute)}
+.b0{grid-column:span 2;grid-row:span 2}.b0 .bi{font-size:76px}.b0 b{font-size:28px}
+@media (max-width:720px){.bn{grid-template-columns:repeat(2,1fr)}.b0{grid-column:span 2;grid-row:span 1}}
+.sp{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}.sp[hidden]{display:none}
+.spb{width:min(620px,100%);background:color-mix(in srgb,var(--surf) 82%,transparent);backdrop-filter:saturate(180%) blur(30px);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:hidden}
+#spi{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:20px var(--mf);padding:18px 20px;outline:none}
+.sr{display:flex;gap:12px;align-items:center;padding:11px 20px;cursor:pointer}.sr.on{background:var(--acc);color:#fff}.sr small{margin-left:auto;opacity:.7}.sr span{font-size:20px}
+.sph{padding:8px 20px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.bt:focus-visible,.card:focus-visible,.mini:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cbb{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.3);transition:transform .2s}.cbb:hover{transform:scale(1.08)}
+.cb{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:60;width:min(360px,calc(100vw - 36px));height:min(520px,70vh);display:flex;flex-direction:column;border-radius:22px;background:color-mix(in srgb,var(--surf) 86%,transparent);backdrop-filter:saturate(180%) blur(30px);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden}.cb[hidden]{display:none}
+.cbh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.cbh button{border:0;background:none;color:var(--text);font-size:16px;cursor:pointer}
+#cbm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mg{max-width:90%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.mg.bot{background:var(--line);border-bottom-left-radius:6px;align-self:flex-start}.mg.me{background:var(--acc);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.qrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qr{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:99px;padding:6px 12px;font:13.5px var(--mf);cursor:pointer;text-align:left}.qr:hover{background:var(--acc);color:#fff}
+.mg code{display:block;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:12.5px var(--mono);cursor:pointer;overflow-wrap:anywhere}
+.cbi{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cbi input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surf);color:var(--text);border-radius:99px;padding:10px 14px;font:15px var(--mf);outline:none}.cbi input:focus{border-color:var(--acc)}.cbi button{border:0;background:var(--acc);color:#fff;border-radius:50%;width:40px;height:40px;cursor:pointer;flex:none}
 #fav{margin-bottom:6px}.fr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.lb{color:var(--mute);font-size:14px;font-weight:600}
 .mini{border:1px solid var(--line);background:var(--surf);color:var(--text);border-radius:99px;padding:6px 12px;font:14px var(--mf);cursor:pointer}.mini:hover{border-color:var(--acc)}
-@media print{nav,.hero,#bg,.tools,#fav,#grid,#sys,footer,.acts,#issues>h2,#issues>.lead{display:none!important}body,#panel{background:#fff!important;color:#000!important;box-shadow:none!important}#panel{padding:0!important}.step{opacity:1!important;animation:none!important}.step code{background:#fff!important;color:#000!important}.cp{display:none}#panel::after{content:"viktorhristev.com";display:block;margin-top:24px;color:#666;font-size:12px}}
+@media print{.cb,.cbb,nav,.hero,#top,.sp,#bg,.tools,#fav,#grid,#sys,footer,.acts,#issues>h2,#issues>.lead{display:none!important}body,#panel{background:#fff!important;color:#000!important;box-shadow:none!important}#panel{padding:0!important}.step{opacity:1!important;animation:none!important}.step code{background:#fff!important;color:#000!important}.cp{display:none}#panel::after{content:"viktorhristev.com";display:block;margin-top:24px;color:#666;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.step{animation:none;opacity:1}}
+
+/* ===== LINUX ROOT TERMINAL THEME ===== */
+*,*::before,*::after{border-radius:0!important}
+html{background:#000}
+body{font-size:15px;line-height:1.6;text-shadow:var(--glow);-webkit-font-smoothing:auto}
+body::before{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.28) 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;z-index:151;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+::selection{background:var(--acc);color:#000;text-shadow:none}
+#bg{opacity:.4}
+.rt{color:var(--red);text-shadow:0 0 6px rgba(255,77,77,.5)}.pa{color:#5aa0ff}.mu{color:var(--text)}
+.cur{display:inline-block;width:.6em;height:1.05em;background:var(--acc);vertical-align:text-bottom;animation:blink 1s steps(1) infinite;box-shadow:var(--glow)}
+@keyframes blink{50%{opacity:0}}
+nav{background:rgba(0,0,0,.88);border-bottom:1px solid var(--line);padding:10px 20px}
+nav b{font-weight:700;font-size:15px;color:var(--acc)}
+nav a{color:var(--text);opacity:1;font-size:13px}nav a::before{content:"./"}nav a:hover{color:#000;background:var(--acc);text-shadow:none}
+.lang{border:1px solid var(--line)}.lang button{font:600 12px var(--mf);color:var(--text)}.lang button.on{background:var(--acc);color:#000;text-shadow:none}
+.theme{border:1px solid var(--line);color:var(--acc);background:#000}.theme:hover{background:var(--acc);color:#000}
+.hero{align-items:flex-start;text-align:left;max-width:1000px;margin:0 auto;padding:40px 24px}
+.boot{margin:0 0 28px;font:12.5px/1.6 var(--mf);color:var(--mute);white-space:pre-wrap}
+.eyebrow{color:var(--mute);font-size:14px;font-weight:400}.eyebrow::before{content:"$ ./";color:var(--acc)}.eyebrow::after{content:" --service-desk"}
+h1{font-size:clamp(28px,5.6vw,60px);letter-spacing:0;line-height:1.15;color:var(--acc)}
+h1::before{content:"# ";color:var(--red)}h1::after{content:"█";margin-left:.1em;animation:blink 1s steps(1) infinite}
+.sub{color:var(--text);font-size:clamp(14px,2vw,18px);max-width:640px}.sub::before{content:"> ";color:var(--acc)}
+.btn{background:transparent;color:var(--acc);border:1px solid var(--acc);padding:10px 20px;font:15px var(--mf);text-shadow:var(--glow)}
+.btn::before{content:"[ "}.btn::after{content:" ]"}
+.btn:hover{background:var(--acc);color:#000;filter:none;text-shadow:none}
+.btn.ghost{padding:8px 14px;font-size:13px;border:1px solid var(--line);color:var(--text)}.btn.ghost::before,.btn.ghost::after{content:none}
+.btn.ghost:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+section{max-width:1000px}
+h2{font-size:clamp(20px,3.4vw,30px);letter-spacing:0;color:var(--acc)}h2::before{content:"root@it-helper:~# ";color:var(--red);font-size:.6em;font-weight:400;display:block;margin-bottom:4px}
+.lead{color:var(--mute);font-size:14px}.lead::before{content:"# "}
+.search{background:#000;border:1px solid var(--line);font:15px var(--mf);padding:12px 14px;color:var(--acc);caret-color:var(--acc)}
+.search:focus{border-color:var(--acc);box-shadow:var(--glow)}.search::placeholder{color:var(--mute)}
+.chip{background:#000;border:1px solid var(--line);font:13px var(--mf);padding:8px 12px;color:var(--text)}.chip:hover{border-color:var(--acc)}
+.chip.on{background:var(--acc);color:#000;border-color:var(--acc);text-shadow:none}
+.card{background:#000;border:1px solid var(--line);box-shadow:none;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--acc);box-shadow:0 0 12px rgba(0,255,95,.25),inset 0 0 12px rgba(0,255,95,.06)}
+.card .ic,.bt .bi{filter:grayscale(1) brightness(1.4) sepia(1) hue-rotate(60deg) saturate(3)}
+:root[data-theme="light"] .card .ic,:root[data-theme="light"] .bt .bi{filter:grayscale(1) brightness(1.3) sepia(1) saturate(3)}
+.card .t{font-size:14px;font-weight:700;color:var(--text)}.card .t::before{content:"./";color:var(--mute);font-weight:400}.card small{font-size:12px;color:var(--mute)}
+.grp summary{color:var(--acc);font-size:14px}.grp summary::before{content:"[+]";font-size:13px;transform:none!important;color:var(--mute)}.grp[open] summary::before{content:"[-]"}
+.grp summary em{background:transparent;border:1px solid var(--line);color:var(--text)}
+.empty{color:var(--red)}
+.bt{border:1px solid color-mix(in srgb,var(--c) 70%,#000);background:#000;box-shadow:none;transition:box-shadow .2s,border-color .2s}
+.bt:hover{transform:none;box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 20px color-mix(in srgb,var(--c) 12%,transparent);border-color:var(--c)}
+.bt b{font-size:16px}.b0 b{font-size:22px}.bt small{color:var(--mute)}
+#panel{background:#000;border:1px solid var(--acc);box-shadow:0 0 18px rgba(0,255,95,.15);padding:26px;margin-top:22px;position:relative}
+#panel::before{content:"root@it-helper:~# cat solution.txt";display:block;color:var(--mute);font-size:12px;margin-bottom:14px}
+.ph h3{font-size:22px;color:var(--acc)}.tag{color:var(--mute);font-size:13px}
+.bar{height:10px;background:#000;border:1px solid var(--line);margin:18px 0}.bar i{background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 8px);box-shadow:var(--glow)}
+.step{border-top:1px dashed var(--line);counter-increment:st}#steps{counter-reset:st}
+.step>div::before{content:"[" counter(st) "]";color:var(--mute);margin-right:8px}
+.step input{accent-color:var(--acc);width:18px;height:18px;background:#000}
+.step.done span{color:var(--mute)}
+.step code{background:#000;border:1px solid var(--line);color:var(--acc);font:13px var(--mono);padding:4px 6px 4px 10px}
+.step code::before{content:"#";color:var(--red)}
+.cp{background:transparent;color:var(--text);border:1px solid var(--line);padding:2px 8px;font:12px var(--mf)}.cp:hover{background:var(--acc);color:#000}
+.fin{color:var(--acc);font-size:16px;text-align:left}.fin::before{content:"exit 0 — "}
+.sys div{background:#000;border:1px solid var(--line);box-shadow:none;padding:14px}
+.sys small{color:var(--mute);font-size:12px}.sys small:first-child::before{content:"$ echo "}
+.sys b{color:var(--acc);font-size:15px}
+footer{color:var(--mute);text-align:left;max-width:1000px;margin:0 auto;font-size:13px}
+.sp{background:rgba(0,0,0,.75);backdrop-filter:blur(2px)}
+.spb{background:#000;border:1px solid var(--acc);box-shadow:0 0 30px rgba(0,255,95,.25)}
+#spi{background:transparent;border-bottom:1px solid var(--line);font:17px var(--mf);color:var(--acc);caret-color:var(--acc)}
+.sr.on{background:var(--acc);color:#000;text-shadow:none}.sph{color:var(--mute);border-top:1px solid var(--line)}
+.cbb{background:#000;color:var(--acc);border:1px solid var(--acc);box-shadow:0 0 14px rgba(0,255,95,.35);font-size:22px}.cbb:hover{background:var(--acc);color:#000;transform:none}
+.cb{background:rgba(0,0,0,.94);backdrop-filter:none;border:1px solid var(--acc);box-shadow:0 0 28px rgba(0,255,95,.2)}
+.cbh{border-bottom:1px solid var(--line);color:var(--acc)}.cbh b::before{content:"$ ";color:var(--red)}.cbh button{color:var(--text)}
+.mg{font-size:13.5px}
+.mg.bot{background:#041008;border:1px solid var(--line);color:var(--text)}.mg.bot::before{content:"bot> ";color:var(--acc)}
+.mg.me{background:transparent;border:1px solid var(--acc);color:var(--acc)}.mg.me::before{content:"root> "}
+.qr{border:1px solid var(--acc);color:var(--acc);font:12.5px var(--mf)}.qr:hover{background:var(--acc);color:#000}
+.mg code{background:#000;border:1px solid var(--line);color:var(--acc)}
+.cbi{border-top:1px solid var(--line)}.cbi input{background:#000;border:1px solid var(--line);color:var(--acc);font:14px var(--mf);caret-color:var(--acc)}
+.cbi button{background:var(--acc);color:#000}
+.mini{background:#000;border:1px solid var(--line);color:var(--text);font:13px var(--mf)}.mini:hover{border-color:var(--acc);color:var(--acc)}
+.lb{color:var(--mute)}
+.bt:focus-visible,.card:focus-visible,.mini:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:var(--line);border:1px solid var(--acc)}
+@media (max-width:720px){nav{padding:8px 12px}nav a{display:none}.hero{padding:30px 16px}}
+@media print{body::before,body::after{display:none!important}h2::before,#panel::before,.fin::before,.step>div::before{content:none!important}}
+@media (prefers-reduced-motion:reduce){.cur,h1::after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas>
-<nav><b>🛠 IT Помощник</b><div><a href="#issues" id="n1"></a><a href="#sys" id="n2"></a><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div><button class="theme" id="tg" aria-label="Theme">◐</button></div></nav>
+<nav><b><span class="rt">root</span>@it-helper<span class="mu">:</span><span class="pa">~</span># <i class="cur"></i></b><div><a href="#issues" id="n1"></a><a href="#sys" id="n2"></a><button class="theme" id="spbtn" aria-label="Search">⌕</button><div class="lang"><button data-l="bg">BG</button><button data-l="en">EN</button></div><button class="theme" id="tg" aria-label="Theme">◐</button></div></nav>
 
 <header class="hero">
+<pre class="boot" aria-hidden="true">Linux it-helper 6.8.0-generic #1 SMP x86_64 GNU/Linux
+Last login: <span id="ll"></span> from 127.0.0.1
+<span class="rt">[ OK ]</span> Started service-desk.service
+<span class="rt">[ OK ]</span> Reached target diagnostics.target</pre>
 <p class="eyebrow" id="eb"></p>
 <h1 id="h1"></h1>
 <p class="sub" id="sb"></p>
 <a class="btn" href="#issues" id="cta"></a>
+<button class="btn ghost" id="cta2" style="margin-top:12px"></button>
 </header>
+
+<section id="top" style="padding-bottom:0"><h2 id="h2c"></h2><div class="bn" id="bn"></div></section>
 
 <section id="issues">
 <h2 id="h2a"></h2><p class="lead" id="ld"></p>
@@ -74,13 +183,16 @@ footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:14px
 </section>
 
 <section id="sys"><h2 id="h2b"></h2><p class="lead" id="ld2"></p><div class="sys" id="sysg"></div></section>
-<footer>Built by viktorhristev.com 🚀</footer>
+<footer><span class="rt">root</span>@it-helper:~# echo "Built by viktorhristev.com" <i class="cur"></i></footer>
 
+<button class="cbb" id="cbb" aria-label="Chat">💬</button>
+<div class="cb" id="cb" hidden><div class="cbh"><b id="cbt"></b><button id="cbx" aria-label="Close">✕</button></div><div id="cbm"></div><div class="cbi"><input id="cbq" autocomplete="off"><button id="cbs" aria-label="Send">➤</button></div></div>
+<div class="sp" id="sp" hidden><div class="spb"><input id="spi" type="search" autocomplete="off"><div id="spr"></div><div class="sph">↑ ↓ · Enter · Esc</div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const UI={
-bg:{eb:"Service Desk",h1:"Какво не работи?",sb:"Избери проблем и следвай стъпките, за да го отстраниш.",cta:"Към проблемите",n1:"Проблеми",n2:"Система",h2a:"Диагностика",ld:"Търси или избери категория.",ph:"Търси: принтер, wifi, парола…",no:"Няма намерени проблеми.",h2b:"Моята система",ld2:"Данни за твоето устройство.",x:"Затвори",fin:"✔ Всички стъпки са изпълнени",all:"Всички",net:"Мрежа",hw:"Хардуер",sw:"Софтуер",acc:"Акаунти",k:["Операционна система","Браузър","Резолюция","Език","Статус","Скорост на връзката"],on:"🟢 Онлайн",off:"🔴 Офлайн",na:"не е налична",min:"мин",mac:"Mac",lin:"Linux",mob:"Телефони",prt:"Принтери",favl:"Любими",rec:"Последно гледани",fav1:"☆ Любим",faved:"★ В любими",pr:"Принтирай / PDF",ed:"10/11 се познава само в Chrome/Edge. Pro/Home браузърът не вижда – провери с winver"},
-en:{eb:"Service Desk",h1:"What’s broken?",sb:"Pick a problem and follow the steps to fix it.",cta:"Browse problems",n1:"Problems",n2:"System",h2a:"Diagnostics",ld:"Search or pick a category.",ph:"Search: printer, wifi, password…",no:"No problems found.",h2b:"My system",ld2:"Details about your device.",x:"Close",fin:"✔ All steps completed",all:"All",net:"Network",hw:"Hardware",sw:"Software",acc:"Accounts",k:["Operating system","Browser","Resolution","Language","Status","Connection speed"],on:"🟢 Online",off:"🔴 Offline",na:"not available",min:"min",mac:"Mac",lin:"Linux",mob:"Phones",prt:"Printers",favl:"Favorites",rec:"Recently viewed",fav1:"☆ Favorite",faved:"★ Favorited",pr:"Print / PDF",ed:"10/11 is detectable only in Chrome/Edge. Pro/Home can’t be seen by a browser – check with winver"}};
+bg:{eb:"Service Desk",h1:"Какво не работи?",sb:"Избери проблем и следвай стъпките, за да го отстраниш.",cta:"Към проблемите",n1:"Проблеми",n2:"Система",h2a:"Диагностика",ld:"Търси или избери категория.",ph:"Търси: принтер, wifi, парола…",no:"Няма намерени проблеми.",h2b:"Моята система",ld2:"Данни за твоето устройство.",x:"Затвори",fin:"✔ Всички стъпки са изпълнени",all:"Всички",net:"Мрежа",hw:"Хардуер",sw:"Софтуер",acc:"Акаунти",k:["Операционна система","Браузър","Резолюция","Език","Статус","Скорост на връзката"],on:"🟢 Онлайн",off:"🔴 Офлайн",na:"не е налична",min:"мин",mac:"Mac",lin:"Linux",mob:"Телефони",prt:"Принтери",favl:"Любими",sp:"⌕ Бързо търсене (Ctrl K)",bn:"Vivaldi и други браузъри на базата на Chromium се представят за Chrome и не издават името си.",pop:"Популярни проблеми",dev:"За твоята система",lk:"Линк",rec:"Последно гледани",fav1:"☆ Любим",faved:"★ В любими",pr:"Принтирай / PDF",ed:"10/11 се познава само в Chrome/Edge. Pro/Home браузърът не вижда – провери с winver"},
+en:{eb:"Service Desk",h1:"What’s broken?",sb:"Pick a problem and follow the steps to fix it.",cta:"Browse problems",n1:"Problems",n2:"System",h2a:"Diagnostics",ld:"Search or pick a category.",ph:"Search: printer, wifi, password…",no:"No problems found.",h2b:"My system",ld2:"Details about your device.",x:"Close",fin:"✔ All steps completed",all:"All",net:"Network",hw:"Hardware",sw:"Software",acc:"Accounts",k:["Operating system","Browser","Resolution","Language","Status","Connection speed"],on:"🟢 Online",off:"🔴 Offline",na:"not available",min:"min",mac:"Mac",lin:"Linux",mob:"Phones",prt:"Printers",favl:"Favorites",sp:"⌕ Quick search (Ctrl K)",bn:"Vivaldi and other Chromium-based browsers present themselves as Chrome and don’t reveal their name.",pop:"Popular problems",dev:"For your device",lk:"Link",rec:"Recently viewed",fav1:"☆ Favorite",faved:"★ Favorited",pr:"Print / PDF",ed:"10/11 is detectable only in Chrome/Edge. Pro/Home can’t be seen by a browser – check with winver"}};
 // [id, icon, cat, minutes, [titleBG,titleEN], steps: [bg, en, cmd?]]
 const D=[
 ["slow","🐢","sw",5,["Бавен компютър","Slow PC"],[["Отвори Task Manager и виж CPU, RAM и диск","Open Task Manager and check CPU, RAM and disk","Ctrl+Shift+Esc"],["Изключи ненужните програми при стартиране","Disable unnecessary startup programs"],["Изчисти временните файлове","Clean temporary files","cleanmgr"],["Сканирай за зловреден софтуер","Scan for malware"],["Рестартирай компютъра","Restart the computer"]]],
@@ -132,9 +244,13 @@ const D=[
 const CATS=["all","net","hw","sw","acc","mac","lin","mob","prt"];
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let favs=load("fav"),recs=load("rec");
+const UA=navigator.userAgent,DEVOS=/iPhone|iPad|Android/.test(UA)?"mob":/Windows/.test(UA)?"win":/Mac/.test(UA)?"mac":/Linux/.test(UA)?"lin":"";
+const DEVN={mob:"📱",win:"Windows",mac:"Mac",lin:"Linux"},PICKS={win:["slow","internet","printer","update"],mac:["mac_slow","mac_wifi","mac_freeze"],lin:["lin_net","lin_disk","lin_apt"],mob:["ph_wifi","ph_batt","ph_stor"]};
+const DEVCAT={mac:"mac",lin:"lin",mob:"mob"}[DEVOS],ORDER=DEVCAT?[DEVCAT,...CATS.slice(1).filter(c=>c!==DEVCAT)]:CATS.slice(1);
+const slug=id=>id.replace(/_/g,"-"),HEX={net:"#0071e3",hw:"#ff9f0a",sw:"#30d158",acc:"#bf5af2",mac:"#8e8e93",lin:"#ffd60a",mob:"#64d2ff",prt:"#ff375f"};
 function renderFav(){const i=li(L),t=T(),f=id=>{const d=D.find(x=>x[0]===id);return d?`<button class="mini" data-id="${id}">${d[1]} ${d[4][i]}</button>`:""};
  const part=(lb,a)=>a.length?`<div class="fr"><span class="lb">${lb}</span>${a.map(f).join("")}</div>`:"";
- $("#fav").innerHTML=part("★ "+t.favl,favs)+part("🕘 "+t.rec,recs)}
+ $("#fav").innerHTML=part("💡 "+t.dev+" · "+(DEVN[DEVOS]||""),DEVOS?PICKS[DEVOS]:[])+part("★ "+t.favl,favs)+part("🕘 "+t.rec,recs)}
 let L=(()=>{try{return localStorage.getItem("lang")||"bg"}catch(e){return"bg"}})(),cat="all",cur=null,done=[];
 const $=s=>document.querySelector(s),T=()=>UI[L],li=L=>L==="bg"?0:1;
 
@@ -143,7 +259,7 @@ function texts(){const t=T();document.documentElement.lang=L;
  $("#h1").textContent=t.h1;$("#h1").dataset.text=t.h1;$("#q").placeholder=t.ph;
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
  $("#chips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${t[c]}</button>`).join("");
- render();renderFav();sys();if(cur&&!$("#panel").hidden)open(cur[0],true)}
+ cbStart();$("#h2c").textContent=t.pop;$("#cta2").textContent=t.sp;bento();render();renderFav();sys();if(cur&&!$("#panel").hidden)open(cur[0],true)}
 document.querySelector(".lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("lang",L)}catch(x){}texts()};
 $("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;[...$("#chips").children].forEach(x=>x.classList.toggle("on",x===b));render()};
 $("#q").oninput=render;
@@ -153,7 +269,7 @@ function render(){const q=$("#q").value.toLowerCase().trim(),i=li(L),t=T();
  const R=D.filter(d=>(cat==="all"||d[2]===cat)&&(!q||(d[4][i]+" "+t[d[2]]+" "+d[5].map(s=>s[i]).join(" ")).toLowerCase().includes(q)));
  const card=d=>`<button class="card" data-id="${d[0]}"><span class="ic">${d[1]}</span><span class="tx"><b class="t">${favs.includes(d[0])?"★ ":""}${d[4][i]}</b><small>${t[d[2]]} · ~${d[3]} ${t.min}</small></span></button>`;
  if(!R.length){$("#grid").innerHTML=`<div class="empty">${t.no}</div>`;return}
- if(cat==="all"&&!q)$("#grid").innerHTML=CATS.slice(1).map(c=>{const a=R.filter(d=>d[2]===c);return a.length?`<details class="grp" data-c="${c}"${closed.has(c)?"":" open"}><summary>${t[c]}<em>${a.length}</em></summary><div class="gg">${a.map(card).join("")}</div></details>`:""}).join("");
+ if(cat==="all"&&!q)$("#grid").innerHTML=ORDER.map(c=>{const a=R.filter(d=>d[2]===c);return a.length?`<details class="grp" data-c="${c}"${closed.has(c)?"":" open"}><summary>${t[c]}<em>${a.length}</em></summary><div class="gg">${a.map(card).join("")}</div></details>`:""}).join("");
  else $("#grid").innerHTML=`<div class="gg">${R.map(card).join("")}</div>`}
 $("#grid").onclick=e=>{const b=e.target.closest(".card");if(b)open(b.dataset.id)};
 $("#grid").addEventListener("mousemove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`});
@@ -161,18 +277,19 @@ $("#grid").addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(
 
 function open(id,keep){const d=D.find(x=>x[0]===id),i=li(L),t=T(),old=keep?done.slice():null;cur=d;done=old||d[5].map(()=>false);
  const p=$("#panel");p.hidden=false;
- p.innerHTML=`<div class="ph"><div><h3>${d[1]} ${d[4][i]}</h3><span class="tag">${t[d[2]]} · ~${d[3]} ${t.min}</span></div><div class="acts"><button class="btn ghost" id="st"></button><button class="btn ghost" id="pr">${t.pr}</button><button class="btn ghost" id="x">${t.x}</button></div></div>
+ p.innerHTML=`<div class="ph"><div><h3>${d[1]} ${d[4][i]}</h3><span class="tag">${t[d[2]]} · ~${d[3]} ${t.min}</span></div><div class="acts"><button class="btn ghost" id="st"></button><button class="btn ghost" id="lk">🔗 ${t.lk}</button><button class="btn ghost" id="pr">${t.pr}</button><button class="btn ghost" id="x">${t.x}</button></div></div>
  <div class="bar"><i id="pb"></i></div>
  <div id="steps">${d[5].map((s,n)=>`<label class="step" style="animation-delay:${keep?0:n*90}ms"><input type="checkbox" data-i="${n}"${done[n]?" checked":""}><div><span>${s[i]}</span>${s[2]?`<br><code>${s[2]}<button class="cp" data-cmd="${s[2]}">Copy</button></code>`:""}</div></label>`).join("")}</div>
  <div class="fin" id="fin">${t.fin}</div>`;
- $("#x").onclick=()=>{p.hidden=true;setColor(null)};
+ $("#x").onclick=()=>{p.hidden=true;setColor(null);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}};
+ $("#lk").onclick=e=>copy(location.href.split("#")[0]+"#"+slug(id),e.target);
  const sb=()=>{$("#st").textContent=favs.includes(id)?t.faved:t.fav1};sb();
  $("#st").onclick=()=>{favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save("fav",favs);sb();renderFav();render()};
  $("#pr").onclick=()=>{try{window.print()}catch(e){}};
  $("#steps").onchange=e=>{const n=+e.target.dataset.i;done[n]=e.target.checked;e.target.closest(".step").classList.toggle("done",e.target.checked);upd()};
  p.onclick=e=>{const c=e.target.closest(".cp");if(c)copy(c.dataset.cmd,c)};
  [...document.querySelectorAll(".step")].forEach((s,n)=>s.classList.toggle("done",done[n]));upd();
- if(!keep){recs=[id,...recs.filter(x=>x!==id)].slice(0,6);save("rec",recs);renderFav();p.scrollIntoView({behavior:"smooth",block:"start"});setColor(id)}}
+ if(!keep){try{history.replaceState(null,"","#"+slug(id))}catch(e){}recs=[id,...recs.filter(x=>x!==id)].slice(0,6);save("rec",recs);renderFav();p.scrollIntoView({behavior:"smooth",block:"start"});setColor(id)}}
 function upd(){const n=done.filter(Boolean).length;$("#pb").style.width=(n/done.length*100)+"%";$("#fin").style.display=n===done.length?"block":"none"}
 function copy(t,b){const ok=()=>{const o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1200)};
  try{navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok))}catch(e){fb(t,ok)}}
@@ -180,21 +297,71 @@ function fb(t,ok){const a=document.createElement("textarea");a.value=t;document.
 
 function sys(){const u=navigator.userAgent,t=T(),c=navigator.connection;
  const os=/Windows/.test(u)?"Windows":/Android/.test(u)?"Android":/iPhone|iPad/.test(u)?"iOS":/Mac/.test(u)?"macOS":/Linux/.test(u)?"Linux":"?";
- const br=/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"?";
+ const br=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":navigator.brave?"Brave":/Chrome\//.test(u)?"Chrome / Chromium":/Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"?";
  const draw=o=>{const v=[o,br,screen.width+"×"+screen.height,navigator.language,navigator.onLine?t.on:t.off,c&&c.downlink?c.downlink+" Mbps":t.na];
-  $("#sysg").innerHTML=t.k.map((k,n)=>`<div><small>${k}</small><b>${v[n]}</b>${n===0&&/Windows/.test(o)?`<small style="margin-top:6px">${t.ed}</small>`:""}</div>`).join("")};
+  $("#sysg").innerHTML=t.k.map((k,n)=>`<div><small>${k}</small><b>${v[n]}</b>${n===0&&/Windows/.test(o)?`<small style="margin-top:6px">${t.ed}</small>`:""}${n===1&&br==="Chrome / Chromium"?`<small style="margin-top:6px">${t.bn}</small>`:""}</div>`).join("")};
  draw(os);
  if(os==="Windows"&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(["platformVersion"]).then(h=>draw(parseInt(h.platformVersion)>=13?"Windows 11":"Windows 10")).catch(()=>{})}
 addEventListener("online",sys);addEventListener("offline",sys);
 
 $("#fav").onclick=e=>{const b=e.target.closest(".mini");if(b)open(b.dataset.id)};
 $("#grid").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.c){d.open?closed.delete(d.dataset.c):closed.add(d.dataset.c)}},true);
+function bento(){const i=li(L),t=T();
+ $("#bn").innerHTML=["internet","slow","printer","wifi","login"].map((id,n)=>{const d=D.find(x=>x[0]===id);return `<button class="bt b${n}" data-id="${id}" style="--c:${HEX[d[2]]}"><span class="bi">${d[1]}</span><b>${d[4][i]}</b><small>~${d[3]} ${t.min}</small></button>`}).join("")}
+$("#bn").onclick=e=>{const b=e.target.closest(".bt");if(b)open(b.dataset.id)};
+// Spotlight
+let spSel=0,spList=[];
+function spPaint(){$("#spr").innerHTML=spList.length?spList.map((d,n)=>`<div class="sr${n===spSel?" on":""}" data-n="${n}"><span>${d[1]}</span><b>${d[4][li(L)]}</b><small>${T()[d[2]]}</small></div>`).join(""):`<div class="sr">${T().no}</div>`}
+function spRender(){const q=$("#spi").value.toLowerCase().trim(),i=li(L),t=T();
+ spList=D.filter(d=>!q||(d[4][i]+" "+t[d[2]]+" "+d[5].map(s=>s[i]).join(" ")).toLowerCase().includes(q)).slice(0,8);spSel=0;spPaint()}
+function spOpen(){$("#sp").hidden=false;$("#spi").value="";$("#spi").placeholder=T().ph;spRender();$("#spi").focus()}
+function spClose(){$("#sp").hidden=true}
+function spPick(n){const d=spList[n];if(d){spClose();open(d[0])}}
+$("#spi").oninput=spRender;
+$("#spi").onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();spSel=Math.min(spSel+1,spList.length-1);spPaint()}
+ else if(e.key==="ArrowUp"){e.preventDefault();spSel=Math.max(spSel-1,0);spPaint()}
+ else if(e.key==="Enter"){e.preventDefault();spPick(spSel)}else if(e.key==="Escape")spClose()};
+$("#spr").onclick=e=>{const r=e.target.closest(".sr");if(r&&r.dataset.n!==undefined)spPick(+r.dataset.n)};
+$("#sp").onclick=e=>{if(e.target.id==="sp")spClose()};
+$("#spbtn").onclick=spOpen;$("#cta2").onclick=spOpen;
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#sp").hidden?spOpen():spClose()}else if(e.key==="Escape"&&!$("#sp").hidden)spClose()});
+// Директни линкове
+function fromHash(){const h=location.hash.slice(1),d=D.find(x=>slug(x[0])===h);if(d)open(d[0])}
+addEventListener("hashchange",fromHash);
+// Чатбот (без AI)
+const BT={bg:{h:"IT чат помощник",hi:"Здравей! 👋 Опиши проблема си или избери категория.",ph:"Напр. принтерът не печата…",pick:"Може да е някое от тези:",none:"Не намерих подходящо решение. Опитай с други думи или избери категория:",step:"стъпка",help:"✓ Помогна",nxt:"Следваща →",ok:"Супер, радвам се! 🎉",full:"Пълно решение",again:"Нов проблем"},
+en:{h:"IT chat helper",hi:"Hi! 👋 Describe your problem or pick a category.",ph:"E.g. printer won’t print…",pick:"It could be one of these:",none:"I couldn’t find a matching fix. Try different words or pick a category:",step:"step",help:"✓ It helped",nxt:"Next →",ok:"Great, glad it worked! 🎉",full:"Full solution",again:"New problem"}};
+const ALI={internet:"net интернет мрежа връзка connection online",wifi:"wifi уайфай безжичен wireless",slow:"бавен бавно мудно тегли lag slow",printer:"принтер печат печата принтира print",login:"парола вход влизане login password",audio:"звук тонколони слушалки sound speaker",blue:"син екран bsod",usb:"флашка usb",disk:"място памет пълен storage",bt:"блутут bluetooth слушалки"};
+const STOP=new Set(["има","няма","работи","работя","мога","моят","моя","искам","how","the","not","does","work","working","can","cant","won","my"]);
+function score(d,q){const i=li(L),title=d[4][i].toLowerCase(),doc=(title+" "+(ALI[d[0]]||"")+" "+T()[d[2]]+" "+d[5].map(s=>s[i]).join(" ")).toLowerCase();let sc=0;
+ q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!STOP.has(w)).forEach(w=>{const st=w.slice(0,Math.max(3,w.length-2));if(title.includes(st)||(ALI[d[0]]||"").includes(st))sc+=3;else if(doc.includes(st))sc+=1});return sc}
+const cbm=()=>$("#cbm"),qrs=a=>`<div class="qrs">${a.map(x=>`<button class="qr" ${x[1]}>${x[0]}</button>`).join("")}</div>`;
+const catChips=()=>qrs(["net","hw","sw","acc","mac","lin","mob","prt"].map(c=>[T()[c],`data-c="${c}"`]));
+function cbAdd(html,cls,text){const m=document.createElement("div");m.className="mg "+cls;if(text!==undefined)m.textContent=text;else m.innerHTML=html;cbm().appendChild(m);cbm().scrollTop=cbm().scrollHeight}
+function cbStart(){const b=BT[L];cbm().innerHTML="";$("#cbt").textContent=b.h;$("#cbq").placeholder=b.ph;cbAdd(b.hi+catChips(),"bot")}
+function cbList(arr,msg){const i=li(L);cbAdd(msg+qrs(arr.map(d=>[d[1]+" "+d[4][i],`data-id="${d[0]}"`])),"bot")}
+function cbStep(id,n){const d=D.find(x=>x[0]===id),i=li(L),b=BT[L],s=d[5][n],last=n===d[5].length-1;
+ cbAdd(`<b>${d[4][i]} · ${b.step} ${n+1}/${d[5].length}</b><br>${s[i]}${s[2]?`<code data-cmd="${s[2]}">${s[2]}</code>`:""}`+qrs([[b.help,'data-a="ok"'],...(last?[]:[[b.nxt,`data-a="n" data-id="${id}" data-n="${n+1}"`]]),[b.full,`data-a="full" data-id="${id}"`],...(last?[[b.again,'data-a="again"']]:[])]),"bot")}
+function cbSend(){const v=$("#cbq").value.trim();if(!v)return;$("#cbq").value="";cbAdd("","me",v);
+ const r=D.map(d=>[d,score(d,v)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ r.length?cbList(r,BT[L].pick):cbAdd(BT[L].none+catChips(),"bot")}
+$("#cbm").onclick=e=>{const c=e.target.closest("code");if(c&&c.dataset.cmd){copy(c.dataset.cmd,c);return}
+ const q=e.target.closest(".qr");if(!q)return;const k=q.dataset,i=li(L),b=BT[L];
+ if(k.c){cbAdd("","me",T()[k.c]);cbList(D.filter(d=>d[2]===k.c).slice(0,8),b.pick)}
+ else if(k.a==="n"){cbAdd("","me",b.nxt);cbStep(k.id,+k.n)}
+ else if(k.a==="ok"){cbAdd("","me",b.help);cbAdd(b.ok+qrs([[b.again,'data-a="again"']]),"bot")}
+ else if(k.a==="full"){$("#cb").hidden=true;open(k.id)}
+ else if(k.a==="again")cbStart();
+ else if(k.id){const d=D.find(x=>x[0]===k.id);cbAdd("","me",d[4][i]);cbStep(k.id,0)}};
+$("#cbb").onclick=()=>{$("#cb").hidden=!$("#cb").hidden;if(!$("#cb").hidden)$("#cbq").focus()};
+$("#cbx").onclick=()=>{$("#cb").hidden=true};$("#cbs").onclick=cbSend;
+$("#cbq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();cbSend()}};
 // 3D сфера
 const root=document.documentElement;
 try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
 $("#tg").onclick=()=>{const dark=getComputedStyle(root).getPropertyValue("--bg").trim()==="#000";root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}};
-let tgt=0x0071e3;const CC={net:0x0071e3,hw:0xff9f0a,sw:0x30d158,acc:0xbf5af2,mac:0x8e8e93,lin:0xffd60a,mob:0x64d2ff,prt:0xff375f};
-function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x0071e3}
+let tgt=0x00ff5f;const CC={net:0x0071e3,hw:0xff9f0a,sw:0x30d158,acc:0xbf5af2,mac:0x8e8e93,lin:0xffd60a,mob:0x64d2ff,prt:0xff375f};
+function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x00ff5f}
 (function(){
  if(typeof THREE==="undefined")return;
  const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=5;
@@ -202,7 +369,7 @@ function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x0071e3}
  sp.add(new THREE.Points(g,new THREE.PointsMaterial({color:tgt,size:.045})));
  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),new THREE.MeshBasicMaterial({color:tgt,wireframe:true,transparent:true,opacity:.5}));sp.add(inner);
  let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- addEventListener("scroll",()=>{cv.style.opacity=Math.max(0,1-scrollY/450)});
+ addEventListener("scroll",()=>{cv.style.opacity=.4*Math.max(0,1-scrollY/450)});
  function size(){R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}size();addEventListener("resize",size);
  const col=new THREE.Color(tgt),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
  (function loop(){
@@ -211,7 +378,8 @@ function setColor(id){const d=D.find(x=>x[0]===id);tgt=d?CC[d[2]]:0x0071e3}
   sp.position.x+=(mx*.8-sp.position.x)*.05;sp.position.y+=(-my*.6-sp.position.y)*.05;sp.scale.setScalar(1+Math.sin(Date.now()/1200)*.02);
   R.render(S,C);requestAnimationFrame(loop)})();
 })();
-texts();
+try{$("#ll").textContent=new Date().toString().slice(0,24)}catch(e){}
+texts();fromHash();
 </script>
 </body>
 </html>
